@@ -72,6 +72,8 @@
 ### Data Sources: อธิบายแหล่งข้อมูลที่จะใช้ (ประเภท ขนาด รูปแบบ วิธีเข้าถึงหรือให้ได้มาซึ่งข้อมูลนั้น)
 > ข้อมูลหลักจะประกอบด้วย ภาพถ่ายใบหน้า (Image Dataset) ที่ได้จาก Public Dataset (เช่น Kaggle, DermNet) และ ข้อมูลผลิตภัณฑ์ด้านสุขภาพและความงาม (Structured Data) ที่ได้จาก Web Scraping หรือ Open API ของเว็บไซต์ Health & Beauty นอกจากนี้ยังอาจรวบรวมข้อมูลจาก กลุ่มผู้ใช้ทดลอง เพื่อสร้าง Dataset เฉพาะโครงการ โดยข้อมูลทั้งหมดจะถูกเก็บในรูปแบบ JPG/PNG สำหรับภาพ และ CSV/JSON สำหรับข้อมูลเชิงโครงสร้าง
 
+***
+
 ### Initial Planning: แผนเบื้องต้นตาม Data Engineering Lifecycle
 Checkpoint #1
 > * Ingestion : นำข้อมูลเข้าจาก dataset และทำ mock database เบื้องต้น (ปัญหาผิวหน้า, คำแนะนำสินค้ากลุ่ม Health, Beauty & Wellness ที่เหมาะสม)
