@@ -73,3 +73,38 @@
 > ข้อมูลหลักจะประกอบด้วย ภาพถ่ายใบหน้า (Image Dataset) ที่ได้จาก Public Dataset (เช่น Kaggle, DermNet) และ ข้อมูลผลิตภัณฑ์ด้านสุขภาพและความงาม (Structured Data) ที่ได้จาก Web Scraping หรือ Open API ของเว็บไซต์ Health & Beauty นอกจากนี้ยังอาจรวบรวมข้อมูลจาก กลุ่มผู้ใช้ทดลอง เพื่อสร้าง Dataset เฉพาะโครงการ โดยข้อมูลทั้งหมดจะถูกเก็บในรูปแบบ JPG/PNG สำหรับภาพ และ CSV/JSON สำหรับข้อมูลเชิงโครงสร้าง
 
 ### Initial Planning: แผนเบื้องต้นตาม Data Engineering Lifecycle
+Checkpoint #1
+> * Ingestion : นำข้อมูลเข้าจาก dataset และทำ mock database เบื้องต้น (ปัญหาผิวหน้า, คำแนะนำสินค้ากลุ่ม Health, Beauty & Wellness ที่เหมาะสม)
+> * Storage : เก็บไฟล์ภาพใน local storage / mock DB
+> * Transformation : ทำ preprocessing ภาพ (resize, normalize, augmentation) และเตรียม label dataset (เช่น oily, dry, wrinkle, dark spots, large pores)
+> * Serving : Web UI เบื้องต้น
+> * Governance : ใช้เฉพาะ open dataset/mock data ไม่มีข้อมูลส่วนบุคคลของผู้ใช้จริง
+
+Checkpoint #2
+> * Ingestion : เพิ่ม mock dataset ให้ครอบคลุมปัญหาผิว + ข้อมูลสินค้าเพิ่มเติม
+> * Storage : สร้าง DB schema สำหรับเก็บปัญหาผิวและสินค้าที่เชื่อมโยง
+> * Transformation : เทรน AI Model รุ่นแรก → จำแนกปัญหาผิว และสร้าง rule-based mapping ปัญหาผิว → กลุ่มสินค้าที่เหมาะ
+> * Serving : Prototype pipeline: Image → Skin Problem → Recommended Product
+> * Governance : ตรวจสอบความถูกต้องของ dataset และคุณภาพ labels
+
+Checkpoint #3
+> * Ingestion : รองรับการ อัปโหลดภาพจากผู้ใช้จริงผ่าน Web UI
+> * Storage : จัดเก็บ user-uploaded images + ผลการวิเคราะห์ + product recommendation
+> * Transformation : ปรับปรุง AI model → near real-time skin analysis และmapping ปัญหาผิวกับสินค้าแบบอัตโนมัติ
+> * Serving : Web App prototype → ผู้ใช้อัปโหลด → โมเดลวิเคราะห์ → แสดงผลลัพธ์ + แนะนำสินค้า
+> * Governance : ทำ anonymization (crop/blur) และpolicy สำหรับ consent และ data privacy
+
+Final
+> * Ingestion รองรับทั้ง dataset (training) และ user-uploaded images (real-time)
+> * Storage : Unified storage (images + product DB + user feedback)
+> * Transformation : Fine-tuned AI model วิเคราะห์ปัญหาผิว และ Recommendation Engine (rule-based → ML content/collaborative filtering)
+> * Serving : Dashboard + Prototype Mobile/Web App และแสดงผล Skin Analysis + Recommended Products + User Feedback
+> * Governance : จัดทำ privacy policy & access control และมี data governance framework (dataset origin, versioning, anonymization)
+
+
+***
+
+
+### Success Criteria: วัดได้อย่างไรว่าโปรเจ็คสำเร็จ บรรลุตามเป้าหมายที่วางไว้
+> * โมเดล AI สามารถวิเคราะห์สภาพผิวหน้า, ผิวกายและปัญหาผิวจากภาพถ่ายของผู้ใช้ได้อย่างแม่นยำ รวมถึง ให้คำแนะนำสินค้าประเภท Health, Beauty & Wellness ได้อย่างเหมาะสม
+> * ถ้าโมเดลมีความแม่นยำตามเกณฑ์, Recommendation ใช้งานได้จริงและตรงความต้องการผู้ใช้, Prototype ทำงานครบวงจร และผู้ใช้พึงพอใจ ≥ 80% → ถือว่าโครงการนี้ สำเร็จตามเป้าหมาย
