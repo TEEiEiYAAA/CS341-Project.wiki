@@ -18,7 +18,7 @@
     <tr>
       <td>นางสาวกนกพร พรรณปัญญา</td>
       <td align="right">6609650152</td>
-      <td><a href="https://github.com/Kanokporn-6609650152">Kanokporn-6609650152</a></td>
+      <td><a href="https://github.com/Kanokporn-6609650152">NgerNgaEiiei</a></td>
     </tr>
     <tr>
       <td>นางสาวชลธาร ศิลปาจารย์</td>
