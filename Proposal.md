@@ -1,4 +1,4 @@
-## AI Skin Analyzer for Personalized Health, Beauty & Wellness Recommendation
+## DermaVision
 
 ### รายชื่อสมาชิก
 <table border="1" cellpadding="8" cellspacing="1" width="100%">
