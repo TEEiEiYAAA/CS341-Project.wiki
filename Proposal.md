@@ -109,11 +109,11 @@ Checkpoint #3
 > * Governance: ใช้ข้อมูล open dataset/mock data โดยไม่มีข้อมูลส่วนบุคคลของผู้ใช้จริง และตรวจสอบความถูกต้องของ dataset และคุณภาพของ labels รวมถึงการทำ anonymization และกำหนดนโยบายความเป็นส่วนตัวในการเข้าถึงข้อมูล
 
 Final
-> * Ingestion รองรับทั้ง dataset (training) และ user-uploaded images (real-time)
-> * Storage : Unified storage (images + product DB + user feedback)
-> * Transformation : Fine-tuned AI model วิเคราะห์ปัญหาผิว และ Recommendation Engine (rule-based → ML content/collaborative filtering)
-> * Serving : Dashboard + Prototype Mobile/Web App และแสดงผล Skin Analysis + Recommended Products + User Feedback
-> * Governance : จัดทำ privacy policy & access control และมี data governance framework (dataset origin, versioning, anonymization)
+> * Ingestion: รองรับทั้ง dataset สำหรับการฝึก AI และการอัปโหลดภาพจากผู้ใช้จริง (real-time)
+> * Storage: ใช้ unified storage สำหรับเก็บทั้งข้อมูลภาพ, DB สินค้า, และ feedback จากผู้ใช้
+> * Transformation: ปรับปรุง AI model ให้สามารถวิเคราะห์ปัญหาผิวได้ใกล้เคียงกับเวลาจริง พร้อมสร้าง Recommendation Engine ที่ใช้ทั้ง rule-based และ ML content/collaborative filtering
+> * Serving: พัฒนา Web/Mobile App prototype ที่รองรับผู้ใช้อัปโหลดภาพ, วิเคราะห์ปัญหาผิว และแนะนำสินค้า พร้อมแสดงผลลัพธ์และรับ feedback จากผู้ใช้
+> * Governance: สร้าง privacy policy, access control, และ data governance framework สำหรับการจัดการข้อมูล เช่น dataset origin, versioning, และ anonymization
 
 
 ***
