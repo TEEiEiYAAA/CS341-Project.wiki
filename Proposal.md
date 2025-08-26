@@ -102,10 +102,8 @@ Checkpoint #1
 > * Storage: เก็บไฟล์ภาพใน local storage และ mock DB สำหรับการจัดเก็บข้อมูล
 
 Checkpoint #2
-> * Ingestion : เพิ่ม mock dataset ให้ครอบคลุมปัญหาผิว + ข้อมูลสินค้าเพิ่มเติม
-> * Storage : สร้าง DB schema สำหรับเก็บปัญหาผิวและสินค้าที่เชื่อมโยง
-> * Transformation : เทรน AI Model รุ่นแรก → จำแนกปัญหาผิว และสร้าง rule-based mapping ปัญหาผิว → กลุ่มสินค้าที่เหมาะ
-> * Serving : Prototype pipeline: Image → Skin Problem → Recommended Product
+> * Transformation: ทำการ preprocessing ภาพ (resize, normalize, augmentation) และเตรียม label dataset สำหรับการจำแนกปัญหาผิว (เช่น oily, dry, wrinkle, dark spots, large pores) รวมถึงการเทรน AI Model รุ่นแรกเพื่อจำแนกปัญหาผิวและสร้าง rule-based mapping
+> * Serving: พัฒนา Web UI prototype สำหรับการแสดงผล, รวมถึงการสร้าง pipeline ที่สามารถแนะนำสินค้าตามปัญหาผิวได้
 
 Checkpoint #3
 > * Ingestion : รองรับการ อัปโหลดภาพจากผู้ใช้จริงผ่าน Web UI
