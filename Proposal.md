@@ -79,7 +79,7 @@
 
 ### Initial Planning: แผนเบื้องต้นตาม Data Engineering Lifecycle
 Checkpoint #1
-> * Ingestion : นำข้อมูลเข้าจาก dataset และทำ mock database เบื้องต้น (ปัญหาผิวหน้า, คำแนะนำสินค้ากลุ่ม Health, Beauty & Wellness ที่เหมาะสม)
+> * Ingestion : นำข้อมูลเข้าจาก dataset (ปัญหาผิวหน้า, คำแนะนำสินค้ากลุ่ม Health, Beauty & Wellness ที่เหมาะสม)
 > * Storage : เก็บไฟล์ภาพใน local storage / mock DB
 > * Transformation : ทำ preprocessing ภาพ (resize, normalize, augmentation) และเตรียม label dataset (เช่น oily, dry, wrinkle, dark spots, large pores)
 > * Serving : Web UI เบื้องต้น และ Prototype
