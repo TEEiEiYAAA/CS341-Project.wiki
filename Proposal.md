@@ -106,11 +106,7 @@ Checkpoint #2
 > * Serving: พัฒนา Web UI prototype สำหรับการแสดงผล, รวมถึงการสร้าง pipeline ที่สามารถแนะนำสินค้าตามปัญหาผิวได้
 
 Checkpoint #3
-> * Ingestion : รองรับการ อัปโหลดภาพจากผู้ใช้จริงผ่าน Web UI
-> * Storage : จัดเก็บ user-uploaded images + ผลการวิเคราะห์ + product recommendation
-> * Transformation : ปรับปรุง AI model → near real-time skin analysis และmapping ปัญหาผิวกับสินค้าแบบอัตโนมัติ
-> * Serving : Web App prototype → ผู้ใช้อัปโหลด → โมเดลวิเคราะห์ → แสดงผลลัพธ์ + แนะนำสินค้า
-> * Governance : ทำ anonymization (crop/blur) และpolicy สำหรับ consent และ data privacy
+> * Governance: ใช้ข้อมูล open dataset/mock data โดยไม่มีข้อมูลส่วนบุคคลของผู้ใช้จริง และตรวจสอบความถูกต้องของ dataset และคุณภาพของ labels รวมถึงการทำ anonymization และกำหนดนโยบายความเป็นส่วนตัวในการเข้าถึงข้อมูล
 
 Final
 > * Ingestion รองรับทั้ง dataset (training) และ user-uploaded images (real-time)
