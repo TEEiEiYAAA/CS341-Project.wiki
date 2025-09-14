@@ -7,8 +7,11 @@
 
 1. อธิบายออกแบบ + สร้าง flow ของ ingestion -> storage พร้อมเหตุผลทำไม
 
-**User Upload:** ผู้ใช้ถ่ายภาพ → อัปโหลดผ่าน Frontend (Web/Mobile App)
-> * API Gateway + Lambda: รับ request, ตรวจสอบสิทธิ์, validate ไฟล์ และ metadata
+**User Upload:** 
+> * ผู้ใช้ถ่ายภาพ → อัปโหลดผ่าน Frontend (Web/Mobile App)
+
+**API Gateway + Lambda:** 
+> * รับ request, ตรวจสอบสิทธิ์, validate ไฟล์ และ metadata
 
 **Storage Layer:**
 > * Amazon S3 → เก็บไฟล์ภาพต้นฉบับ
