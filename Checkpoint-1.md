@@ -26,7 +26,7 @@
 
 **คำอธิบายเพิ่มเติม:**
 > * Scalability: S3 รองรับไฟล์จำนวนมากและหลากหลายขนาด
-> * Separation of Concerns: แยกไฟล์ (S3) ออกจาก metadata (DynamoDB/RDS) → query ง่ายขึ้น
+> * Separation of Concerns: แยกไฟล์ (S3) ออกจาก metadata (DynamoDB) → query ง่ายขึ้น
 > * Automation: ใช้ SNS + Lambda ทำงานอัตโนมัติ
 > * Security: API Gateway + IAM roles จำกัดสิทธิ์การเข้าถึง
 
