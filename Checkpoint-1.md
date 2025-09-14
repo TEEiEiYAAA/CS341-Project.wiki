@@ -5,26 +5,14 @@
 มีทั้งหมด 3 รูปแบบ
 
 ### รูปแบบที่ 1 : User Upload
-**User Upload:** 
-> * ผู้ใช้ถ่ายภาพ → อัปโหลดผ่าน Frontend (Web/Mobile App)
+**User Upload (Frontend):**
+ ผู้ใช้ทั่วไปเข้าหน้าเว็บที่โฮสต์บน Amazon S3 (Static Website Hosting) แล้วเลือกอัปโหลดรูปผิวหน้า
 
-**Request Handling:** 
-> API Gateway:
-> * รับ request จากผู้ใช้ที่อัปโหลดผ่าน Frontend (Web/Mobile App)
+**API Gateway + Lambda Presigner:**
+ เมื่อผู้ใช้กดอัปโหลด ไฟล์จะถูกส่งคำขอผ่าน Amazon API Gateway ไปยัง AWS Lambda ซึ่งทำหน้าที่ตรวจสอบความถูกต้องของไฟล์ (เช่น ประเภทไฟล์, ขนาด) และสร้าง Presigned URL เพื่อให้อัปโหลดไปยัง S3 ได้อย่างปลอดภัย
 
-> Lambda: 
-> * ประมวลผล Request ที่ส่งมาจาก API Gateway
-> * ตรวจสอบไฟล์ (ประเภทไฟล์, ขนาดไฟล์, ความสมบูรณ์ของไฟล์)
-> * บันทึก metadata (ชื่อไฟล์, user_id, timestamp) //Not sure we can do it right now
-> * สร้าง Presigned URL สำหรับอัปโหลดไปยัง S3 โดยตรง
-> * ตอบกลับผลลัพธ์(Success/Error) กลับไปยังหน้า Frontend
-
-**Storage Layer:**
-> * Amazon S3 → เก็บไฟล์ภาพต้นฉบับ
-
-**Notification & Monitoring:**
-> * Amazon SNS → Trigger event ไปยัง Lambda (เช่น สำหรับ preprocessing)
-> * CloudWatch Logs/Metrics → ตรวจสอบความสำเร็จ/ความผิดพลาดในการ ingestion
+**Storage Layer (Amazon S3):**
+ ไฟล์ภาพที่ผู้ใช้อัปโหลดจะถูกจัดเก็บลงใน Amazon S3 โดยตรง ปัจจุบันยังไม่มีการบันทึก metadata เพิ่มเติม
 
 **คำอธิบายเพิ่มเติม:**
 > * Scalability: S3 รองรับไฟล์จำนวนมากและหลากหลายขนาด
