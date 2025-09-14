@@ -18,7 +18,6 @@
 
 **Storage Layer:**
 > * Amazon S3 → เก็บไฟล์ภาพต้นฉบับ
-> * Amazon DynamoDB → เก็บ metadata เช่น ชื่อไฟล์, ขนาด, เวลาอัปโหลด, user_id ฯลฯ
 
 **Notification & Monitoring:**
 > * Amazon SNS → Trigger event ไปยัง Lambda (เช่น สำหรับ preprocessing)
