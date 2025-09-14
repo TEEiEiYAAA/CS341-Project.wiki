@@ -3,7 +3,7 @@
 - Challenges & Solution ปัญหาที่พบระหว่างทำ พร้อมวิธีแก้ไข
 - แผนดำเนินขั้นต่อไป ในส่วน transformation phase
 
-### ## # Checkpoint 1
+### Checkpoint 1
 
 1. อธิบายออกแบบ + สร้าง flow ของ ingestion -> storage พร้อมเหตุผลทำไม
 
