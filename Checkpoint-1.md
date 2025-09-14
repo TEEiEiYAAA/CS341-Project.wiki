@@ -3,9 +3,8 @@
 - Challenges & Solution ปัญหาที่พบระหว่างทำ พร้อมวิธีแก้ไข
 - แผนดำเนินขั้นต่อไป ในส่วน transformation phase
 
-### Checkpoint 1
 
-1. อธิบายออกแบบ + สร้าง flow ของ ingestion -> storage พร้อมเหตุผลทำไม
+### อธิบายออกแบบ + สร้าง flow ของ ingestion -> storage พร้อมเหตุผลทำไม
 
 **User Upload:** 
 > * ผู้ใช้ถ่ายภาพ → อัปโหลดผ่าน Frontend (Web/Mobile App)
@@ -26,3 +25,29 @@
 > * Separation of Concerns: แยกไฟล์ (S3) ออกจาก metadata (DynamoDB/RDS) → query ง่ายขึ้น
 > * Automation: ใช้ SNS + Lambda ทำงานอัตโนมัติ
 > * Security: API Gateway + IAM roles จำกัดสิทธิ์การเข้าถึง
+
+
+***
+
+### แผนดำเนินขั้นต่อไป ในส่วน transformation phase
+Preprocessing รูปภาพ
+> * Resize รูปให้ขนาดมาตรฐาน (เช่น 224x224)
+> * Normalize ค่า pixel (0–1 หรือ -1–1)
+> * Data Augmentation (flip, rotate, brightness adjust) เพื่อเพิ่มความหลากหลาย
+
+Labeling Dataset
+> * จัดกลุ่มตามปัญหาผิว: oily, dry, wrinkle, dark spots, acne, redness, pore size ฯลฯ
+> * เชื่อมกับ mock database ของผลิตภัณฑ์ที่เกี่ยวข้อง
+
+Train AI Model รุ่นแรก
+> * ใช้ CNN/Transfer Learning (ResNet, MobileNet)
+> * Classification: multi-class หรือ multi-label (บางคนมีหลายปัญหาพร้อมกัน)
+
+Rule-based Recommendation Mapping
+> * เช่น: ถ้าพบ oily → แนะนำผลิตภัณฑ์ A, B
+> * ถ้าพบ wrinkle → แนะนำ anti-aging cream, sunscreen
+> * Rule-based mapping จะเป็น baseline ก่อนที่จะพัฒนา recommendation engine ที่ซับซ้อนกว่า
+
+เตรียม Pipeline สำหรับ Model Training
+> * แยก ingestion (raw) → preprocessing (clean, normalize) → training dataset
+> * บันทึกผลการเทรน + metrics (accuracy, F1 score) เพื่อใช้วัดความสำเร็จ
