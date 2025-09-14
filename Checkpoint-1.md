@@ -1,6 +1,6 @@
 ## DermaVision
 
-### อธิบายออกแบบ + สร้าง flow ของ ingestion -> storage พร้อมเหตุผลทำไม
+### Ingestion -> Storage Flow
 
 **User Upload:** 
 > * ผู้ใช้ถ่ายภาพ → อัปโหลดผ่าน Frontend (Web/Mobile App)
