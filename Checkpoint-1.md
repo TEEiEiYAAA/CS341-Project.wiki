@@ -2,6 +2,9 @@
 
 ### Ingestion → Storage Flow
 
+มีทั้งหมด 3 รูปแบบ
+
+### รูปแบบที่ 1 : User Upload
 **User Upload:** 
 > * ผู้ใช้ถ่ายภาพ → อัปโหลดผ่าน Frontend (Web/Mobile App)
 
