@@ -1,9 +1,3 @@
-- อธิบายออกแบบ + สร้าง flow ของ ingestion -> storage พร้อมเหตุผลทำไม
-- ผลการศึกษาสำรวจข้อมูลที่จัดเก็บ EDA
-- Challenges & Solution ปัญหาที่พบระหว่างทำ พร้อมวิธีแก้ไข
-- แผนดำเนินขั้นต่อไป ในส่วน transformation phase
-
-
 ### อธิบายออกแบบ + สร้าง flow ของ ingestion -> storage พร้อมเหตุผลทำไม
 
 **User Upload:** 
@@ -26,6 +20,13 @@
 > * Automation: ใช้ SNS + Lambda ทำงานอัตโนมัติ
 > * Security: API Gateway + IAM roles จำกัดสิทธิ์การเข้าถึง
 
+***
+
+### ผลการศึกษาสำรวจข้อมูลที่จัดเก็บ EDA
+
+***
+
+### Challenges & Solution ปัญหาที่พบระหว่างทำ พร้อมวิธีแก้ไข
 
 ***
 
