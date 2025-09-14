@@ -45,9 +45,10 @@
 ไม่สามารถทำการนำข้อมูลเข้าได้เพราะไปใช้ http 
 > * แก้โดยเปลี่ยนไปใช้ redshift
 
-CORS: frontend (localhost / S3 website) เรียก API Gateway แล้วเจอ block 
-> * แก้โดยเพิ่ม CORS_ORIGIN เป็น ENV ใน Lambda + ตั้งค่า CORS ที่ API Gateway, S3 ให้ตรง origin เว็บ
+เวลา frontend (localhost หรือเว็บบน S3) เรียก API Gateway อาจโดน CORS block
+> * วิธีแก้คือ กำหนด CORS_ORIGIN ไว้ใน Lambda (ผ่าน ENV) และตั้งค่า CORS ใน API Gateway และ S3 ให้ตรงกับ origin ของเว็บ
 
+***
 
 ### แผนดำเนินขั้นต่อไป ในส่วน transformation phase
 Preprocessing รูปภาพ
