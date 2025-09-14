@@ -1,25 +1,33 @@
-## DermaVision
+# DermaVision
 
-### Ingestion → Storage Flow
+## Ingestion → Storage Flow
 
 มีทั้งหมด 3 รูปแบบ
 
-### รูปแบบที่ 1 : User Upload
-**User Upload (Frontend):**
-> * ผู้ใช้ทั่วไปเข้าหน้าเว็บที่โฮสต์บน Amazon S3 (Static Website Hosting) แล้วเลือกอัปโหลดรูปผิวหน้า
-
-**API Gateway + Lambda Presigner:**
-> * เมื่อผู้ใช้กดอัปโหลด ไฟล์จะถูกส่งคำขอผ่าน Amazon API Gateway ไปยัง AWS Lambda ซึ่งทำหน้าที่ตรวจสอบความถูกต้องของไฟล์ (เช่น ประเภทไฟล์, ขนาด) และสร้าง Presigned URL เพื่อให้อัปโหลดไปยัง S3 ได้อย่างปลอดภัย
-
-**Storage Layer (Amazon S3):**
-> * ไฟล์ภาพที่ผู้ใช้อัปโหลดจะถูกจัดเก็บลงใน Amazon S3 โดยตรง ปัจจุบันยังไม่มีการบันทึก metadata เพิ่มเติม
-
+### รูปแบบที่ 1 : User Upload (Online ingestion สำหรับการใช้งานจริง – อัปโหลดรูปผิวหน้า)
+> * User Upload (Frontend):  ผู้ใช้ทั่วไปเข้าหน้าเว็บที่โฮสต์บน Amazon S3 (Static Website Hosting) แล้วเลือกอัปโหลดรูปผิวหน้า
+> * API Gateway + Lambda Presigner: เมื่อผู้ใช้กดอัปโหลด ไฟล์จะถูกส่งคำขอผ่าน Amazon API Gateway ไปยัง AWS Lambda ซึ่งทำหน้าที่ตรวจสอบความถูกต้องของไฟล์ (เช่น ประเภทไฟล์, ขนาด) และสร้าง Presigned URL เพื่อให้อัปโหลดไปยัง S3 ได้อย่างปลอดภัย
+> * Storage Layer (Amazon S3): ไฟล์ภาพที่ผู้ใช้อัปโหลดจะถูกจัดเก็บลงใน Amazon S3 โดยตรง ปัจจุบันยังไม่มีการบันทึก metadata เพิ่มเติม
 
 **คำอธิบายเพิ่มเติม:**
-> * Scalability: S3 รองรับไฟล์จำนวนมากและหลากหลายขนาด
-> * Separation of Concerns: แยกไฟล์ (S3) ออกจาก metadata (DynamoDB) → query ง่ายขึ้น
-> * Automation: ใช้ SNS + Lambda ทำงานอัตโนมัติ
-> * Security: API Gateway + IAM roles จำกัดสิทธิ์การเข้าถึง
+> * ต้องรองรับ ผู้ใช้จริงแบบ real-time → จึงใช้ API Gateway + Lambda Presigner ให้ผู้ใช้อัปโหลดไฟล์ได้อย่างปลอดภัยโดยไม่ต้องเปิดสิทธิ์ public ให้ S3 โดยตรง
+> * เลือกใช้ Presigned URL เพื่อลดภาระ Lambda (ไม่ต้องรับไฟล์ใหญ่ ๆ ตรง ๆ) → ผู้ใช้ upload เข้าสู่ S3 โดยตรง ประหยัดทั้ง ค่าใช้จ่ายและ latency
+> * เก็บข้อมูลไว้ใน S3 เพราะเป็น storage ที่ทนทาน ราคาถูก และ integrate กับ event-driven pipeline ได้ง่าย (เช่น trigger Lambda preprocessing)
+> * การออกแบบแยกเป็น ingestion แบบนี้ เพราะ ข้อมูลผู้ใช้มีความอ่อนไหว (PII) → ต้องผ่าน validation/authentication ก่อนถึง storage
+
+### รูปแบบที่ 2 : Product Catalog (Batch ingestion รายเดือนด้วย Bash)
+> * Data Source (ไฟล์ผลิตภัณฑ์): ข้อมูลผลิตภัณฑ์ถูกนำเข้ามาจากไฟล์ CSV/JSON ที่ได้จาก Partner(Gosoft) เดือนละครั้ง
+> * Storage Layer (Amazon S3): ไฟล์ต้นฉบับทั้งหมดจะถูกเก็บใน Amazon S3 (raw zone) เพื่อเก็บเป็นหลักฐานและใช้ตรวจสอบย้อนหลังได้
+> * Processing & Database (Curate/Upsert): ใช้สคริปต์ Bash + AWS CLI/Python เพื่อนำเข้าข้อมูล (batch ingestion) แล้วทำการ curate หรือ upsert ลง Amazon DynamoDB เพื่อเตรียมข้อมูลสำหรับใช้ในระบบแนะนำสินค้า
+> * Usage (Recommendation Mapping): ข้อมูลชุดนี้ไม่ได้ใช้สำหรับการ Train โมเดล แต่จะถูกนำมาใช้ในขั้นตอนหลังโมเดลวิเคราะห์สภาพผิว เพื่อ Mapping ปัญหาผิว → แนะนำผลิตภัณฑ์ที่เหมาะสม
+
+**คำอธิบายเพิ่มเติม:**
+> * ข้อมูลสินค้าเปลี่ยนแปลงตามรอบเวลา (รายเดือน/รายสัปดาห์) → จึงเหมาะกับ Batch ingestion มากกว่า Online ingestion
+> * ใช้ Bash script / AWS CLI เพราะการโหลดไฟล์ CSV/JSON จำนวนมากในคราวเดียวทำได้ง่าย ประหยัด และ reproducible (ซ้ำได้เหมือนเดิม)
+> * เก็บไฟล์ต้นฉบับใน S3 (raw zone) เพื่อรักษาความถูกต้อง สามารถ audit หรือย้อนตรวจสอบได้ถ้ามี error
+> * จากนั้นทำ Curate/Upsert ลง DynamoDB เพื่อให้ระบบ Recommendation ใช้งาน product catalog ได้รวดเร็ว (query/search ได้ง่าย)
+> * การออกแบบ ingestion แยกออกมาเพราะ product catalog เป็น external data ไม่ได้เกิดจากผู้ใช้ และไม่ได้ใช้ train model โดยตรง → จึงจัดการเป็น pipeline อิสระ
+
 
 ***
 
