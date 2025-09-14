@@ -1,1 +1,4 @@
-Welcome to the CS341-Project wiki!
+- อธิบายออกแบบ + สร้าง flow ของ ingestion -> storage พร้อมเหตุผลทำไม
+- ผลการศึกษาสำรวจข้อมูลที่จัดเก็บ EDA
+- Challenges & Solution ปัญหาที่พบระหว่างทำ พร้อมวิธีแก้ไข
+- แผนดำเนินขั้นต่อไป ในส่วน transformation phase
