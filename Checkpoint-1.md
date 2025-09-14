@@ -1,6 +1,6 @@
 ## DermaVision
 
-### Ingestion -> Storage Flow
+### Ingestion → Storage Flow
 
 **User Upload:** 
 > * ผู้ใช้ถ่ายภาพ → อัปโหลดผ่าน Frontend (Web/Mobile App)
