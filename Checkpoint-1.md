@@ -5,13 +5,20 @@
 **User Upload:** 
 > * ผู้ใช้ถ่ายภาพ → อัปโหลดผ่าน Frontend (Web/Mobile App)
 
-**API Gateway + Lambda:** 
-> * API Gateway: รับ request และ ตรวจสอบสิทธิ์
-> * Lambda: validate ไฟล์ และ metadata
+**Request Handling:** 
+> API Gateway:
+> * รับ request จากผู้ใช้ที่อัปโหลดผ่าน Frontend (Web/Mobile App)
+
+> Lambda: 
+> * ประมวลผล Request ที่ส่งมาจาก API Gateway
+> * ตรวจสอบไฟล์ (ประเภทไฟล์, ขนาดไฟล์, ความสมบูรณ์ของไฟล์)
+> * บันทึก metadata (ชื่อไฟล์, user_id, timestamp) //Not sure we can do it right now
+> * สร้าง Presigned URL สำหรับอัปโหลดไปยัง S3 โดยตรง
+> * ตอบกลับผลลัพธ์(Success/Error) กลับไปยังหน้า Frontend
 
 **Storage Layer:**
 > * Amazon S3 → เก็บไฟล์ภาพต้นฉบับ
-> * Amazon DynamoDB / RDS → เก็บ metadata เช่น ชื่อไฟล์, ขนาด, เวลาอัปโหลด, user_id ฯลฯ
+> * Amazon DynamoDB → เก็บ metadata เช่น ชื่อไฟล์, ขนาด, เวลาอัปโหลด, user_id ฯลฯ
 
 **Notification & Monitoring:**
 > * Amazon SNS → Trigger event ไปยัง Lambda (เช่น สำหรับ preprocessing)
