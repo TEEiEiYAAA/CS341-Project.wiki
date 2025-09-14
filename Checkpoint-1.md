@@ -50,9 +50,10 @@
 
 ### Challenges & Solution ปัญหาที่พบระหว่างทำ พร้อมวิธีแก้ไข
 
-ไม่สามารถทำการนำข้อมูลเข้าได้เพราะไปใช้ http แก้โดยเปลี่ยนไปใช้ redshift
-
-CORS: frontend (localhost / S3 website) เรียก API Gateway แล้วเจอ block แก้โดยเพิ่ม CORS_ORIGIN เป็น ENV ใน Lambda + ตั้งค่า CORS ที่ API Gateway, S3 ให้ตรง origin เว็บ
+ไม่สามารถทำการนำข้อมูลเข้าได้เพราะไปใช้ http 
+> * แก้โดยเปลี่ยนไปใช้ redshift
+CORS: frontend (localhost / S3 website) เรียก API Gateway แล้วเจอ block 
+> * แก้โดยเพิ่ม CORS_ORIGIN เป็น ENV ใน Lambda + ตั้งค่า CORS ที่ API Gateway, S3 ให้ตรง origin เว็บ
 
 
 ### แผนดำเนินขั้นต่อไป ในส่วน transformation phase
