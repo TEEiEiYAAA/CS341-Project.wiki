@@ -30,6 +30,16 @@
 > * Automation: ใช้ SNS + Lambda ทำงานอัตโนมัติ
 > * Security: API Gateway + IAM roles จำกัดสิทธิ์การเข้าถึง
 
+ข้อมูลหลัก (Data) = ไฟล์ภาพใบหน้าผู้ใช้
+ Metadata = ข้อมูลอธิบายไฟล์ภาพ เช่น
+> * file_name → ชื่อไฟล์ เช่น user123_20250913.jpg
+> * file_size → ขนาดไฟล์ (2.3 MB)
+> * resolution → ความละเอียดภาพ (1080x1920 px)
+> * user_id → ไอดีผู้ใช้งานที่อัปโหลด
+> * timestamp → วันที่-เวลาอัปโหลด
+> * device → ประเภทอุปกรณ์ที่ใช้ (iPhone, Android)
+> * skin_condition_label (ถ้ามี) → ผู้ใช้เลือก/นักวิจัย annotate ว่าเป็นสิว, ผิวแดง, ริ้วรอย ฯลฯ
+
 ***
 
 ### ผลการศึกษาสำรวจข้อมูลที่จัดเก็บ EDA
@@ -63,13 +73,3 @@ Rule-based Recommendation Mapping
 > * แยก ingestion (raw) → preprocessing (clean, normalize) → training dataset
 > * บันทึกผลการเทรน + metrics (accuracy, F1 score) เพื่อใช้วัดความสำเร็จ
 
-
-ข้อมูลหลัก (Data) = ไฟล์ภาพใบหน้าผู้ใช้
- Metadata = ข้อมูลอธิบายไฟล์ภาพ เช่น
-> * file_name → ชื่อไฟล์ เช่น user123_20250913.jpg
-> * file_size → ขนาดไฟล์ (2.3 MB)
-> * resolution → ความละเอียดภาพ (1080x1920 px)
-> * user_id → ไอดีผู้ใช้งานที่อัปโหลด
-> * timestamp → วันที่-เวลาอัปโหลด
-> * device → ประเภทอุปกรณ์ที่ใช้ (iPhone, Android)
-> * skin_condition_label (ถ้ามี) → ผู้ใช้เลือก/นักวิจัย annotate ว่าเป็นสิว, ผิวแดง, ริ้วรอย ฯลฯ
