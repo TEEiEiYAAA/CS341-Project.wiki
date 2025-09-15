@@ -41,10 +41,9 @@
 
 ***
 
-### ผลการศึกษาสำรวจข้อมูลที่จัดเก็บ EDA
+## ผลการศึกษาสำรวจข้อมูลที่จัดเก็บ (EDA)
 
-
-**1. Face Skin Problem Dataset (Offline Training Data)**
+### 1. Face Skin Problem Dataset (Offline Training Data)
 
 ภาพรวม:
 > * Dataset มีจำนวน 1,130 ภาพ ที่มีการ annotate labek แล้ว
@@ -64,7 +63,7 @@ Insight:
 > * เหมาะใช้สำหรับ train baseline model แต่ถ้าอยากให้โมเดล generalize ต้องเสริมข้อมูลจาก demographic ที่หลากหลายขึ้น
 
 
-**2. User Upload (Online Ingestion/Production Data)**
+### 2. User Upload (Online Ingestion/Production Data)
 
 ภาพรวม:
 > * ข้อมูลเป็น รูปภาพจริงจากผู้ใช้ ที่อัปโหลดเข้ามาผ่านระบบหน้าเว็บ (S3 Static Website + API Gateway + Lambda Presigner → S3)
@@ -82,7 +81,7 @@ Insight:
 > * จำเป็นต้องมีขั้นตอน validation + cleaning เพื่อให้ได้ข้อมูลคุณภาพสูง
 
 
-**3. Sephora Skincare Ingredients (Batch Ingestion / Product Catalog)**
+### 3. Sephora Skincare Ingredients (Batch Ingestion / Product Catalog)
 
 ภาพรวม:
 > * Dataset มีผลิตภัณฑ์สกินแคร์กว่า 1,400 รายการ พร้อม ingredients, brand, price, rating และ skin type ที่เหมาะสม
