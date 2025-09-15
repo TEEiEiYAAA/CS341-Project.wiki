@@ -82,7 +82,7 @@ Insight:
 > * จำเป็นต้องมีขั้นตอน validation + cleaning เพื่อให้ได้ข้อมูลคุณภาพสูง
 
 
-### 3. Batch Ingestion / Product Catalog
+### 3. Product Catalog
 
 ภาพรวม:
 > * Dataset: Sephora Skincare Ingredients 
