@@ -148,7 +148,6 @@ Rule-based Recommendation Mapping
 > * แยก ingestion (raw) → preprocessing (clean, normalize) → training dataset
 > * บันทึกผลการเทรน + metrics (accuracy, F1 score) เพื่อใช้วัดความสำเร็จ
 
-
 **Insight**
-<img width="1296" height="753" alt="image" src="https://github.com/user-attachments/assets/3f6c5003-22b5-480a-bbe6-3a7584c3154d" />
+<img alt="image" src="https://github.com/user-attachments/assets/3f6c5003-22b5-480a-bbe6-3a7584c3154d" />
 
