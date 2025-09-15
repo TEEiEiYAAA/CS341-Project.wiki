@@ -120,7 +120,7 @@ Boto3 library อัพขึ้น Lammbda ไม่ได้
 > * ใช้ boto3 บน lambda ไม่ได้ ซึ่งจากการค้นคว้าสามารถแก้โดยการ import boto3 ใส่ไฟล์ zip และอัพขึ้นบน lambda ทว่าปัญหาต่อมาคือข้อจำกัดการอัพโหลดไฟล์ที่อัพได้สูงสุด 50 MB และอัพได้ไฟล์เดียวเท่านั้น
 
 ไม่สามารถใช้ S3 Event Notification เพื่อเรียก Lambda ได้
-> * ใช้ Amazon EventBridge (Scheduled rule) ให้เรียกใช้งาน Lambda แทนน
+> * ใช้ Amazon EventBridge (Scheduled rule) ให้เรียกใช้งาน Lambda แทน
 
 
 ***
