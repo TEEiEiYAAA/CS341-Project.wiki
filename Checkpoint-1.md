@@ -132,11 +132,11 @@ Preprocessing รูปภาพ
 
 Labeling Dataset
 > * จัดกลุ่มตามปัญหาผิว: Acne, Blackheads, Dark-Spots, Dry-Skin, Englarged-Pores, Eyebags, Oily-Skin, Skin-Redness, Whiteheads, และ Wrinkles
-> * เชื่อมกับ mock database ของผลิตภัณฑ์ที่เกี่ยวข้อง
+> * เชื่อม label กับ mock database ของผลิตภัณฑ์ที่เกี่ยวข้อง เพื่อเตรียมระบบแนะนำสินค้า
 
 Train AI Model รุ่นแรก
-> * ใช้ CNN/Transfer Learning (ResNet, MobileNet)
-> * Classification: multi-class หรือ multi-label (บางคนมีหลายปัญหาพร้อมกัน)
+> * ใช้ Amazon Rekognition Custom Labels
+> * ฝึกโมเดลเพื่อทำ object detection / multi-label classification ของปัญหาผิว
 
 Rule-based Recommendation Mapping
 > * เช่น: ถ้าพบ oily → แนะนำผลิตภัณฑ์ A, B
