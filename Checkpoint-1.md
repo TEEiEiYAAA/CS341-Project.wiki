@@ -125,7 +125,6 @@ Boto3 library อัพขึ้น Lammbda ไม่ได้
 ### แผนดำเนินขั้นต่อไป ในส่วน Transformation phase
 Preprocessing รูปภาพ
 > * Resize รูปให้ขนาดมาตรฐาน (เช่น 224x224)
-> * Normalize ค่า pixel (0–1 หรือ -1–1)
 > * Data Augmentation (flip, rotate, brightness adjust) เพื่อเพิ่มความหลากหลาย
 
 Labeling Dataset
