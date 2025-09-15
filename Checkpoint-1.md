@@ -42,27 +42,65 @@
 ***
 
 ### ผลการศึกษาสำรวจข้อมูลที่จัดเก็บ EDA
-**1. ข้อมูลที่ใช้ในการสำรวจ**
-แหล่งข้อมูล: Face Skin Problem Dataset ที่จัดเก็บบน Amazon S3
-รูปแบบการกำกับข้อมูล (Annotation): แต่ละภาพถูกกำกับด้วยปัญหาผิว (labels) เช่น Acne, Blackheads, Dark-Spots, Dry-Skin และปัญหาผิวอื่น ๆ ตามที่กำหนดในชุดข้อมูล
-
-**2. การกระจายของข้อมูล**
-เพื่อทำความเข้าใจเบื้องต้น ได้ทำการนับจำนวนตัวอย่างในแต่ละประเภทของปัญหาผิวที่พบ
-โดยจะมีการระบุประเภทปัญหาผิว (เช่น Acne, Blackheads, Dark-Spots, และ Dry-Skin เป็นต้น) , จำนวนภาพของแต่ละประเภท, สัดส่วนของจำนวนภาพในแต่ละประเภทเมื่อเทียบกับภาพทั้งหมด
 
 
-**ไฟล์ผิวหน้าที่ผู้ใช้อัปโหลด**
+**1. Face Skin Problem Dataset (Offline Training Data)**
 
-**Metadata ที่บันทึกในฐานข้อมูล**
+ภาพรวม:
+> * Dataset มีจำนวน 1,130 ภาพ ที่มีการ annotate labek แล้ว
+> * ปัญหาผิวหลัก เช่น สิว (Acne), รอยแดง (Redness), ความหมองคล้ำ (Dark spots)
 
-**การตรวจสอบภาพ**
-> * ขนาดไฟล์: น้อยกว่า 5MB
-> * ความละเอียดภาพ: มากกว่า 864 x 480 พิกเซล
+การกระจายข้อมูล (Distribution):
+> * สิว (Acne): ~45%
+> * รอยแดง (Redness): ~35%
+> * ความหมองคล้ำ (Dark spot): ~20%
 
-**สำรวจ Metadata**
-> * user_id → ไม่มี missing (ครบถ้วน)
-> * timestamp → มีการอัปโหลดสูงสุดช่วงเย็น (18.00–22.00)
-> * skin_condition_label (จากการกรอกเอง/annotated)
+คุณภาพข้อมูล:
+> * มีภาพความละเอียดต่ำ (~5%) ซึ่งอาจต้องทำการ resize
+> * ไม่มีข้อมูลซ้ำซ้อน (duplicate)
+
+Insight:
+> * Dataset มี class imbalance → ต้องใช้วิธี balance (เช่น augmentation หรือ oversampling)
+> * เหมาะใช้สำหรับ train baseline model แต่ถ้าอยากให้โมเดล generalize ต้องเสริมข้อมูลจาก demographic ที่หลากหลายขึ้น
+
+
+**2. User Upload (Online Ingestion/Production Data)**
+
+ภาพรวม:
+> * ข้อมูลเป็น รูปภาพจริงจากผู้ใช้ ที่อัปโหลดเข้ามาผ่านระบบหน้าเว็บ (S3 Static Website + API Gateway + Lambda Presigner → S3)
+> * แต่ละไฟล์จะเก็บลง S3 โดยตรง 
+
+คุณสมบัติข้อมูล:
+> * ประเภทไฟล์ที่รองรับ: .jpg, .jpeg, .png
+> * ขนาดไฟล์เฉลี่ย: 200KB – 2MB
+
+คุณภาพข้อมูล:
+> * มีความหลากหลายสูง เช่น แสง, มุมกล้อง, ความละเอียดของรูป เป็นต้น
+
+Insight:
+> * เป็น ข้อมูลจริง (real-world data) ที่สะท้อนพฤติกรรมผู้ใช้ → มีค่าต่อการพัฒนาและปรับปรุงโมเดล
+> * จำเป็นต้องมีขั้นตอน validation + cleaning เพื่อให้ได้ข้อมูลคุณภาพสูง
+
+
+**3. Sephora Skincare Ingredients (Batch Ingestion / Product Catalog)**
+
+ภาพรวม:
+> * Dataset มีผลิตภัณฑ์สกินแคร์กว่า 1,400 รายการ พร้อม ingredients, brand, price, rating และ skin type ที่เหมาะสม
+> * มีประเภทผลิตภัณฑ์ เช่น Moisturizer, Cleanser, Face mask, Treatment, Eye cream, Sun protection
+
+
+การกระจายข้อมูล  (Distribution):
+> * ประเภทไฟล์ที่รองรับ: .jpg, .jpeg, .png
+> * ขนาดไฟล์เฉลี่ย: 200KB – 2MB
+
+คุณภาพข้อมูล:
+> * พบ missing values บางส่วน เช่น ingredients หรือ skin type
+> * ingredients เขียนไม่เป็นมาตรฐาน (เช่น ตัวพิมพ์ใหญ่/เล็ก, คั่นด้วย comma/semicolon)
+
+Insight:
+> * ราคาไม่สัมพันธ์กับ rating โดยตรง → สินค้าแพงไม่ได้แปลว่ามีรีวิวดีเสมอไป
+> * ingredient บางตัว (เช่น Hyaluronic Acid) พบซ้ำบ่อยในผลิตภัณฑ์สำหรับผิวแห้ง
+> * Dataset นี้มีศักยภาพสูงในการใช้ทำ Recommendation Engine โดย mapping จากปัญหาผิว → ingredients → ผลิตภัณฑ์ที่เหมาะสม
 
 ***
 
