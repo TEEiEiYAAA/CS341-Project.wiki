@@ -50,9 +50,7 @@
 > * ปัญหาผิวหลัก เช่น สิว (Acne), รอยแดง (Redness), ความหมองคล้ำ (Dark spots)
 
 การกระจายข้อมูล (Distribution):
-> * สิว (Acne): ~45%
-> * รอยแดง (Redness): ~35%
-> * ความหมองคล้ำ (Dark spot): ~20%
+> * ประเภทสภาพผิวหน้า มีทั้งหมด 10 ประเภท: Acne, Blackheads, Dark-Spots, Dry-Skin, Englarged-Pores, Eyebags, Oily-Skin, Skin-Redness, Whiteheads, Wrinkles
 
 คุณภาพข้อมูล:
 > * ไม่มีข้อมูลซ้ำซ้อน (duplicate)
