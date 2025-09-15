@@ -131,7 +131,7 @@ Preprocessing รูปภาพ
 > * Data Augmentation (flip, rotate, brightness adjust) เพื่อเพิ่มความหลากหลาย
 
 Labeling Dataset
-> * จัดกลุ่มตามปัญหาผิว: oily, dry, wrinkle, dark spots, acne, redness, pore size ฯลฯ
+> * จัดกลุ่มตามปัญหาผิว: Acne, Blackheads, Dark-Spots, Dry-Skin, Englarged-Pores, Eyebags, Oily-Skin, Skin-Redness, Whiteheads, และ Wrinkles
 > * เชื่อมกับ mock database ของผลิตภัณฑ์ที่เกี่ยวข้อง
 
 Train AI Model รุ่นแรก
