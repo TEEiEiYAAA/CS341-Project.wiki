@@ -13,7 +13,6 @@
 > * ต้องรองรับ ผู้ใช้จริงแบบ real-time → จึงใช้ API Gateway + Lambda Presigner ให้ผู้ใช้อัปโหลดไฟล์ได้อย่างปลอดภัยโดยไม่ต้องเปิดสิทธิ์ public ให้ S3 โดยตรง
 > * เลือกใช้ Presigned URL เพื่อลดภาระ Lambda (ไม่ต้องรับไฟล์ใหญ่ ๆ ตรง ๆ) → ผู้ใช้ upload เข้าสู่ S3 โดยตรง ประหยัดทั้ง ค่าใช้จ่ายและ latency
 > * เก็บข้อมูลไว้ใน S3 เพราะเป็น storage ที่ทนทาน ราคาถูก และ integrate กับ event-driven pipeline ได้ง่าย (เช่น trigger Lambda preprocessing)
-> * การออกแบบแยกเป็น ingestion แบบนี้ เพราะ ข้อมูลผู้ใช้มีความอ่อนไหว (PII) → ต้องผ่าน validation/authentication ก่อนถึง storage
 
 ### รูปแบบที่ 2 : Product Catalog (Batch ingestion รายเดือนด้วย Bash)
 > * Data Source (ไฟล์ผลิตภัณฑ์): ข้อมูลผลิตภัณฑ์ถูกนำเข้ามาจากไฟล์ CSV/JSON ที่ได้จาก Partner(Gosoft) เดือนละครั้ง
