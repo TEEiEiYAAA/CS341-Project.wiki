@@ -30,11 +30,11 @@
 ### รูปแบบที่ 3 : Dataset (Offline ingestion สำหรับ Training)
 > * Data Source (Dataset ที่มีอยู่แล้ว): ใช้ Face Skin Problem Dataset ที่มีการ annotate ไว้แล้ว ประมาณ 1,130 รูป
 > * Storage Layer (Amazon S3): เก็บ dataset ทั้งหมดไว้ใน Amazon S3 เพื่อใช้เป็นแหล่งข้อมูลกลาง รองรับการเข้าถึงสำหรับงาน Training / Research ในอนาคต
-> * Usage (Training Pipeline): Dataset นี้จะถูกนำไปใช้ทำ Data Transformation และใช้ในการ Train โมเดล ใน checkpoint ถัดไป เพื่อพัฒนาความแม่นยำของการวิเคราะห์ผิว
+> * Usage (Training Pipeline): Dataset นี้จะถูกนำไปใช้ทำ Data Transformation และใช้ในการ Train โมเดล ใน checkpoint ถัดไป 
 
 **คำอธิบายเพิ่มเติม:**
 > * Dataset ที่มีอยู่แล้ว (annotated) เป็นข้อมูล คงที่ ไม่เปลี่ยนแปลง จึงไม่จำเป็นต้องทำระบบ ingestion ซับซ้อน → แค่เก็บใน S3 ก็เพียงพอ
-> * การเก็บไว้ใน S3 ช่วยให้สามารถเข้าถึงได้ง่ายจากหลาย service (เช่น SageMaker, EMR, Athena) โดยไม่ต้องย้ายข้อมูลหลายที่
+> * การเก็บไว้ใน S3 ช่วยให้สามารถเข้าถึงได้ง่ายจากหลาย service โดยไม่ต้องย้ายข้อมูลหลายที่
 > * แยกออกจาก Production ingestion เพราะข้อมูล training ไม่ควรปนกับข้อมูลจริงของผู้ใช้ → ป้องกันความสับสนและรักษาความปลอดภัยของข้อมูลผู้ใช้จริง
 > * ใช้ Offline ingestion เพราะไม่ต้องการ real-time update — ข้อมูล training จะเปลี่ยนแปลงช้าหรือไม่เปลี่ยนเลย
 
