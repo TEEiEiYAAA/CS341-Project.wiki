@@ -103,10 +103,10 @@ Insight:
 ***
 
 ### Challenges & Solution ปัญหาที่พบระหว่างทำ พร้อมวิธีแก้ไข
-## > * **Challenge 1: การอัปโหลดไฟล์ Dataset**
+#### **Challenge 1: การอัปโหลดไฟล์ Dataset**
 ปัญหา: บางครั้งไม่สามารถทำการนำข้อมูลเข้าได้เพราะพยายามอัปผ่าน HTTP ธรรมดา หรือในกรณีของเรา ต้องจัดการไฟล์ ZIP ให้อัตโนมัติ ไม่อยากทำแบบ manual
 วิธีแก้: ใช้ Presigned URL ผ่าน HTTPS ที่ออกโดย Lambda Presigner เพื่อความปลอดภัย และเสริมด้วย Lambda notify-curator และ offline-curator เพื่อ automate การแตกไฟล์ dataset
-## > * Challenge 2: การ Trigger Lambda อัตโนมัติ
+#### Challenge 2: การ Trigger Lambda อัตโนมัติ
 ปัญหา: ใน Lab environment ไม่สามารถใช้ S3 Event Notification เพื่อเรียก Lambda ได้
 วิธีแก้: ใช้ Amazon EventBridge หรือ API notify-upload ในการเรียก Lambda offline-curator แทน เพื่อให้ pipeline ทำงานอัตโนมัติ
 > * Challenge 3: ปัญหา CORS เมื่อ Frontend เรียก API
