@@ -103,43 +103,43 @@ Insight:
 ***
 
 ### Challenges & Solution ปัญหาที่พบระหว่างทำ พร้อมวิธีแก้ไข
-Challenge 1: การอัปโหลดไฟล์ Dataset
+> * Challenge 1: การอัปโหลดไฟล์ Dataset
 
 ปัญหา: บางครั้งไม่สามารถทำการนำข้อมูลเข้าได้เพราะพยายามอัปผ่าน HTTP ธรรมดา หรือในกรณีของเรา ต้องจัดการไฟล์ ZIP ให้อัตโนมัติ ไม่อยากทำแบบ manual
 
 วิธีแก้: ใช้ Presigned URL ผ่าน HTTPS ที่ออกโดย Lambda Presigner เพื่อความปลอดภัย และเสริมด้วย Lambda notify-curator และ offline-curator เพื่อ automate การแตกไฟล์ dataset
 
-Challenge 2: การ Trigger Lambda อัตโนมัติ
+> * Challenge 2: การ Trigger Lambda อัตโนมัติ
 
 ปัญหา: ใน Lab environment ไม่สามารถใช้ S3 Event Notification เพื่อเรียก Lambda ได้
 
 วิธีแก้: ใช้ Amazon EventBridge หรือ API notify-upload ในการเรียก Lambda offline-curator แทน เพื่อให้ pipeline ทำงานอัตโนมัติ
 
-Challenge 3: ปัญหา CORS เมื่อ Frontend เรียก API
+> * Challenge 3: ปัญหา CORS เมื่อ Frontend เรียก API
 
 ปัญหา: เวลา frontend (localhost หรือเว็บที่โฮสต์บน S3) เรียก API Gateway มักโดน block เนื่องจาก CORS
 
 วิธีแก้: กำหนด CORS_ORIGIN เป็น Environment Variable ใน Lambda และตั้งค่า CORS ทั้งใน API Gateway และ S3 ให้ตรงกับ origin ของเว็บ
 
-Challenge 4: การจัดการสิทธิ์ IAM Role
+> * Challenge 4: การจัดการสิทธิ์ IAM Role
 
 ปัญหา: ไม่มีสิทธิ์แก้ไข IAM Role ในบาง environment ทำให้ไม่สามารถเพิ่ม permission ได้เอง
 
 วิธีแก้: ต้องใช้ role/policy ที่อาจารย์หรือ admin จัดเตรียมให้ และปรับ pipeline ให้ทำงานอยู่ภายในสิทธิ์ที่มี
 
-Challenge 5: Upload ผ่านเว็บไซต์ไม่สำเร็จ
+> * Challenge 5: Upload ผ่านเว็บไซต์ไม่สำเร็จ
 
 ปัญหา: ไม่สามารถอัปโหลดภาพผ่าน Web UI ได้ในตอนแรก เพราะ API Gateway ไม่รองรับ CORS ใน method GET/POST
 
 วิธีแก้: เปิดใช้งาน CORS บน API Gateway และ S3 ให้ถูกต้อง ทำให้ผู้ใช้สามารถอัปโหลดภาพผ่านเว็บได้
 
-Challenge 6: Library Dependency บน Lambda
+> * Challenge 6: Library Dependency บน Lambda
 
 ปัญหา: บางครั้งไม่สามารถใช้ boto3 หรือ library อื่น ๆ บน Lambda ได้ โดยเฉพาะเมื่อ deploy ผ่าน ZIP package ที่มีขนาดเกิน 50 MB
 
 วิธีแก้: ใช้วิธี import library แบบ Layer ของ Lambda แทนการแพ็กใส่ ZIP ตรง ๆ หรือย้ายไปใช้ container image ถ้าขนาดใหญ่เกิน
 
-Challenge 7: Data Quality Issues (ใน pipeline จริง)
+> * Challenge 7: Data Quality Issues (ใน pipeline จริง)
 
 ปัญหา: มีโอกาสเจอไฟล์ซ้ำ (duplicate), ไฟล์เสีย (bad record) หรือ schema ของ annotation ไม่ตรง (schema drift)
 
