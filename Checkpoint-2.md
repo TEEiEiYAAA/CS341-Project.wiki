@@ -42,7 +42,17 @@
 ## ผลการ validate ว่าการแปลงข้อมูลดำเนินการได้อย่างถูกต้อง
 
 ### 1. Offline Training Data
+Lambda preprocess-images 
+> * ทำงานสำเร็จ เห็นใน CloudWatch log ว่ามีการแปลงไฟล์กว่า 1,000 รูป และเขียนไปยัง preprocessed/images/ สำเร็จ
 
+Lambda coco-to-rek-manifest 
+> * สร้าง train.manifest และ val.manifest ได้ครบ พร้อม log สรุปคลาสทั้งหมด
+> * รูปแบบ manifest ถูกต้องตามสเปก Rekognition
+
+Lambda validate-dataset
+> * โหลด coco.json ได้ครบทั้ง images, annotations, categories
+> * ไฟล์ที่อ้างถึงใน manifest มีอยู่จริงใน S3
+> * ไม่มี id หรือชื่อไฟล์ซ้ำ
 
 
 ### 2. Online Ingestion Data
