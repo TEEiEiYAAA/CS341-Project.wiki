@@ -5,7 +5,31 @@
 อธิบายการออกแบบ และสร้าง workflow ของส่วน Transformation และเหตุผลที่ออกแบบการแปลงข้อมูล และการจัดเก็บเช่นนั้น
 
 ### รูปแบบที่ 1 : Offline Dataset
+โครงสร้าง Workflow
 
+1. Lambda: offline-curator
+> * รับ ZIP ของ dataset และแตกออกเป็น raw/images/ และ raw/annotations/coco.json
+> * ตรวจสอบว่าโครงสร้างไฟล์ถูกต้องก่อนส่งต่อไปขั้นถัดไป
+
+2. Lambda: preprocess-images
+> * อ่านภาพจาก raw/images/ แล้วทำการ resize เป็น 640×640, convert เป็น RGB, และรีเนมชื่อไฟล์ให้อยู่ในรูปแบบมาตรฐาน
+> * บันทึกผลไว้ที่ preprocessed/images/ และสร้าง _READY flag เพื่อบอกว่าขั้นนี้เสร็จสมบูรณ์
+
+3. Lambda: coco-to-rek-manifest
+> * ตรวจจับ _READY แล้วเริ่มการแปลงจาก coco.json → train.manifest และ val.manifest
+> * ใช้กลยุทธ์ matching ชื่อไฟล์ 3 ชั้น (hash → normalize → fuzzy match) เพื่อให้แม่นยำสูงสุด
+> * ปรับ bounding box ไม่ให้ออกนอกภาพและเก็บ metadata ตรงตามสเปกของ Rekognition
+
+4. Lambda: validate-dataset
+> * ตรวจสอบโครงสร้าง manifest, ความถูกต้องของ path, การซ้ำซ้อนของ id และความครบถ้วนของไฟล์
+> * สร้างไฟล์รายงาน validation_report.json เพื่อยืนยันว่าข้อมูลพร้อมใช้งาน
+
+เหตุผลในการออกแบบเช่นนี้
+> * แยกขั้นตอนการทำงาน (Separation of Concerns): เพื่อให้แต่ละ Lambda รับผิดชอบงานเฉพาะด้าน และสามารถ debug/รันซ้ำเฉพาะส่วนได้
+> * ใช้ _READY Flag: เพื่อป้องกัน race condition ที่ manifest จะรันก่อน preprocess เสร็จ
+> * ใช้ JSON Lines manifest: เพื่อให้ Rekognition อ่านข้อมูลได้ตรงและประมวลผลแบบ parallel ได้รวดเร็ว
+> * จัดเก็บข้อมูลแบบ Layered (raw → preprocessed → manifest): เพื่อรักษา lineage ของข้อมูล สามารถย้อนกลับหรือเพิ่มขั้นตอนใหม่ได้ง่ายในอนาคต
+> * ใช้ Pillow Layer แยกต่างหาก: เพื่อให้ Lambda สามารถประมวลผลภาพได้โดยไม่ต้อง build library ใหม่ทุกครั้ง
 
 ### รูปแบบที่ 2 : User Upload 
 
