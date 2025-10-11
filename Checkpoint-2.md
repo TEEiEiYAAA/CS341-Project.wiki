@@ -68,6 +68,26 @@ Lambda validate-dataset
 
 ### Challenges & Solution: ปัญหาที่พบระหว่างดำเนินการและวิธีแก้ไขปัญหาที่ได้ดำเนินการไป หรือวางแผนว่าจะแก้ไขในรอบรายงานถัดไป
 
+🔸 ปัญหา 1: ชื่อไฟล์ใน COCO ไม่ตรงกับไฟล์จริงใน S3
+> * อาการ: Rekognition ขึ้น error missing image source
+> * สาเหตุ: Roboflow เปลี่ยนชื่อไฟล์โดยเพิ่ม rf.<hash> ต่อท้าย
+> * แนวทางแก้: เพิ่มการจับคู่ชื่อไฟล์ 3 ชั้น (hash → normalize → fuzzy) เพื่อให้ระบบแมตช์ได้แม่นยำแม้มีความคลาดเคลื่อน
+
+🔸 ปัญหา 2: Manifest ใช้คีย์ metadata ผิดสเปก
+> * อาการ: Rekognition error ERROR_INVALID_LABEL_ATTRIBUTE_METADATA_FORMAT
+> * แนวทางแก้: เปลี่ยนชื่อคีย์เป็น "bounding-box" และ "bounding-box-metadata" ให้ตรงกับสเปก AWS และใส่ class-map พร้อม metadata ครบทุกช่อง
+
+🔸 ปัญหา 3: Rekognition ไม่สามารถอ่านไฟล์จาก S3 ได้
+> * อาการ: รูปขึ้น “แดง” ใน Console
+> * แนวทางแก้: เพิ่ม bucket policy ให้ rekognition.amazonaws.com มีสิทธิ์อ่านเฉพาะ path /preprocessed/images/* และ /manifest/*
+
+🔸 ปัญหา 4: Bounding box มากเกินไปในบางภาพ
+> * อาการ: ERROR_TOO_MANY_BOUNDING_BOXES
+> * แนวทางแก้: เตรียม filter ใน Lambda เพื่อจำกัดจำนวนกล่องต่อภาพ (≤50) และตัดกล่องที่เล็กกว่าเกณฑ์
+
+🔸 ปัญหา 5: Class imbalance
+> * อาการ: บางคลาสมีภาพน้อยมาก เช่น Whiteheads, Dry-Skin
+> * แนวทางแก้: วางแผนเพิ่มข้อมูลผ่าน oversampling และ augmentation ในรอบถัดไป
 
 ***
 
