@@ -2,7 +2,7 @@
 
 ## Transformation & Serving
 
-อธิบายการออกแบบ และสร้าง workflow ของส่วน Transformation และเหตุผลที่ออกแบบการแปลงข้อมูล และการจัดเก็บเช่นนั้น
+### อธิบายการออกแบบ และสร้าง workflow ของส่วน Transformation
 
 ### รูปแบบที่ 1 : Offline Dataset
 โครงสร้าง Workflow
@@ -70,7 +70,6 @@ Lambda validate-dataset
 
 🔸 ปัญหา 1: ชื่อไฟล์ใน COCO ไม่ตรงกับไฟล์จริงใน S3
 > * อาการ: Rekognition ขึ้น error missing image source
-> * สาเหตุ: Roboflow เปลี่ยนชื่อไฟล์โดยเพิ่ม rf.<hash> ต่อท้าย
 > * แนวทางแก้: เพิ่มการจับคู่ชื่อไฟล์ 3 ชั้น (hash → normalize → fuzzy) เพื่อให้ระบบแมตช์ได้แม่นยำแม้มีความคลาดเคลื่อน
 
 🔸 ปัญหา 2: Manifest ใช้คีย์ metadata ผิดสเปก
