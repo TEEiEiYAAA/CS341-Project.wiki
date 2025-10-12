@@ -19,6 +19,8 @@
 > * ตรวจจับ _READY แล้วเริ่มการแปลงจาก coco.json → train.manifest และ val.manifest
 > * ใช้กลยุทธ์ matching ชื่อไฟล์ 3 ชั้น (hash → normalize → fuzzy match) เพื่อให้แม่นยำสูงสุด
 > * ปรับ bounding box ไม่ให้ออกนอกภาพและเก็บ metadata ตรงตามสเปกของ Rekognition
+> * เขียน labels.txt และ labels.json เพื่อช่วยให้สามารถตรวจสอบ class ที่ไปแสดงใน Rekognition Console
+> * เรียก Lambda validate-dataset หลังจากสร้าง manifest สำเร็จ
 
 4. Lambda: validate-dataset
 > * ตรวจสอบโครงสร้าง manifest, ความถูกต้องของ path, การซ้ำซ้อนของ id และความครบถ้วนของไฟล์
@@ -30,6 +32,7 @@
 > * ใช้ JSON Lines manifest: เพื่อให้ Rekognition อ่านข้อมูลได้ตรงและประมวลผลแบบ parallel ได้รวดเร็ว
 > * จัดเก็บข้อมูลแบบ Layered (raw → preprocessed → manifest): เพื่อรักษา lineage ของข้อมูล สามารถย้อนกลับหรือเพิ่มขั้นตอนใหม่ได้ง่ายในอนาคต
 > * ใช้ Pillow Layer แยกต่างหาก: เพื่อให้ Lambda สามารถประมวลผลภาพได้โดยไม่ต้อง build library ใหม่ทุกครั้ง
+> * Letterbox Resize (640×640): เพื่อให้ bounding box จาก COCO ไม่บิดเบี้ยวและขนาดภาพคงมาตรฐานเดียวกัน
 
 ### รูปแบบที่ 2 : User Upload 
 
@@ -44,15 +47,18 @@
 ### 1. Offline Training Data
 Lambda preprocess-images 
 > * ทำงานสำเร็จ เห็นใน CloudWatch log ว่ามีการแปลงไฟล์กว่า 1,000 รูป และเขียนไปยัง preprocessed/images/ สำเร็จ
+> * ภาพทั้งหมดถูก resize เป็น 640×640 แบบ letterbox โดยคงสัดส่วน
 
 Lambda coco-to-rek-manifest 
 > * สร้าง train.manifest และ val.manifest ได้ครบ พร้อม log สรุปคลาสทั้งหมด
 > * รูปแบบ manifest ถูกต้องตามสเปก Rekognition
+> * ไฟล์ที่อ้างถึงใน manifest มีอยู่จริงใน S3
+> * แมตช์ชื่อไฟล์ได้ครบทุกภาพ (ไม่มี Missing)
 
 Lambda validate-dataset
 > * โหลด coco.json ได้ครบทั้ง images, annotations, categories
-> * ไฟล์ที่อ้างถึงใน manifest มีอยู่จริงใน S3
-> * ไม่มี id หรือชื่อไฟล์ซ้ำ
+> * ไม่มี id หรือชื่อไฟล์ซ้ำ / ไม่มี path หาย / ไม่มี metadata ผิดสเปก
+> * รายงานผลผ่าน CloudWatch: "images_raw": 1130, "images_processed": 1130, "annotations": 14439, "categories": 11, "ok": true
 
 
 ### 2. Online Ingestion Data
@@ -87,6 +93,10 @@ Lambda validate-dataset
 🔸 ปัญหา 5: Class imbalance
 > * อาการ: บางคลาสมีภาพน้อยมาก เช่น Whiteheads, Dry-Skin
 > * แนวทางแก้: วางแผนเพิ่มข้อมูลผ่าน oversampling และ augmentation ในรอบถัดไป
+
+🔸 ปัญหา 6: Preprocess partial (1000 cap)
+> * อาการ: รูปบางส่วนไม่ถูกแปลง เพราะใน Lambda preprocess-images มีการ “จำกัดจำนวนรูปที่ประมวลผลต่อรัน” ไว้ 1000 ภาพพอดี
+> * แนวทางแก้: แก้โค้ดให้เพิ่มลิมิตให้ใหญ่ขึ้นเป็น 2000 เพื่อรองรับจำนวนรูป
 
 ***
 
