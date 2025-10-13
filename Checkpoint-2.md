@@ -38,13 +38,26 @@
 
 ### รูปแบบที่ 2 : User Upload 
 โครงสร้าง Workflow
+
+1. index.html
 > * มีการสร้าง index.html ที่เอาไว้ใช้สำหรับอัพโหลดรูปของผู้ใช้
+
+2. API Gateway
 > * มีการทำการขออนุญาตไปยัง API Gateway เพื่ออัปโหลดภาพ และมีการแนบข้อมูลอย่างชื่อไฟล์(fileName)และประเภทไฟล์(fileType)
+
+3. lambda_presigner.py --ส่งไปที่--> S3 bucket/uploads/
 > * โดย lambda_presigner.py จะได้รับข้อมูลจาก API Gateway ซึ่งไฟล์ py นี้จะทำสร้าง Presigned URL ชั่วคราวที่มี certificate ที่อนุญาตให้อัพขึ้น S3 ซึ่งมีการระบุไว้ว่าเก็บที่ /uploads/ ซึ่งตัว lambda นี้ก็จะมีการเชื่อมกับ S3
 > * เมื่อ JavaScript ได้รับ Presigned URL กลับมาแล้วก็จะใช้ URL นี้ในการอัปโหลดไฟล์รูปภาพจากผู้ใช้ไปยัง S3
+
+4. analyze_skin.py --ส่งไปยัง--> Rekognition Model
 > * หลังอัพขึ้น S3 จะมีการตั้งค่าให้ trigger Lambda functionเมื่อมีไฟล์อัพขึ้นโฟลเดอร์ ซึ่งอยู่ใน analyze_skin.py และตัว analyze_skin.py จะอ่านภาพจาก /uploads/ แล้วส่งไปยัง Rekognition Model เพื่อวิเคราะห์สภาพผิวหน้า
+
+5. Rekognition Model --ส่งไปยัง--> S3 bucket/results/
 > * หลังวิเคราะห์จะเก็บผลลัพธ์ในรูปแบบ JSON ไว้ใน S3 ที่โฟลเดอร์ /results/
+
+6. Product Catalog Mapping
 > * จากนั้นจะมีการแนะนำสินค้า โดยจะเป็นส่วนของ Product Catalog Mapping ที่จะแนะนำสินค้าให้ตรงกับสภาพผิว
+
 ### รูปแบบที่ 3 : Product Catalog  
 โครงสร้าง Workflow
 > * จากครั้งที่แล้วที่เราได้ นำ csv เข้า s3 เป็นเพียงการจำลอง flow ว่าจะนำเข้าในรูปแบบไหน
