@@ -39,11 +39,11 @@
 ### รูปแบบที่ 2 : User Upload 
 โครงสร้าง Workflow
 > * มีการสร้าง index.html ที่เอาไว้ใช้สำหรับอัพโหลดรูปของผู้ใช้
-> * มีการทำการขออนุญาตไปยัง API Gateway เพื่ออัปโหลดภาพ
-> * โดย lambda_presigner.py จะได้รับข้อมูลจาก API Gateway ซึ่งไฟล์ py นี้จะทำสร้าง Presigned URL ชั่วคราวที่มี certificate ที่อนุญาตให้อัพขึ้น S3 ซึ่งตัว lambda นี้ก็จะมีการเชื่อมกับ S3
-> * เมื่อ JavaScript ได้รับ Presigned URL กลับมาแล้วก็จะใช้ URL นี้ในการอัปโหลดไฟล์รูปภาพจากผู้ใช้ไปยัง S3 bucket
-> * หลังอัพขึ้น S3 จะมีการตั้งค่าให้ trigger Lambda functionเมื่อมีไฟล์อัพขึ้นโฟลเดอร์ ซึ่งอยู่ใน analyze_skin.py และตัว analyze_skin.py จะอ่านภาพแล้วส่งไปยัง Rekognition Model เพื่อวิเคราะห์สภาพผิวหน้า
-> * หลังวิเคราะห์จะเก็บผลลัพธ์ในรูปแบบ JSON ไว้ใน S3 bucket
+> * มีการทำการขออนุญาตไปยัง API Gateway เพื่ออัปโหลดภาพ และมีการแนบข้อมูลอย่างชื่อไฟล์(fileName)และประเภทไฟล์(fileType)
+> * โดย lambda_presigner.py จะได้รับข้อมูลจาก API Gateway ซึ่งไฟล์ py นี้จะทำสร้าง Presigned URL ชั่วคราวที่มี certificate ที่อนุญาตให้อัพขึ้น S3 ซึ่งมีการระบุไว้ว่าเก็บที่ /uploads/ ซึ่งตัว lambda นี้ก็จะมีการเชื่อมกับ S3
+> * เมื่อ JavaScript ได้รับ Presigned URL กลับมาแล้วก็จะใช้ URL นี้ในการอัปโหลดไฟล์รูปภาพจากผู้ใช้ไปยัง S3
+> * หลังอัพขึ้น S3 จะมีการตั้งค่าให้ trigger Lambda functionเมื่อมีไฟล์อัพขึ้นโฟลเดอร์ ซึ่งอยู่ใน analyze_skin.py และตัว analyze_skin.py จะอ่านภาพจาก /uploads/ แล้วส่งไปยัง Rekognition Model เพื่อวิเคราะห์สภาพผิวหน้า
+> * หลังวิเคราะห์จะเก็บผลลัพธ์ในรูปแบบ JSON ไว้ใน S3 ที่โฟลเดอร์ /results/
 
 ### รูปแบบที่ 3 : Product Catalog  
 โครงสร้าง Workflow
