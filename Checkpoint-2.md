@@ -50,13 +50,18 @@
 > * เมื่อ JavaScript ได้รับ Presigned URL กลับมาแล้วก็จะใช้ URL นี้ในการอัปโหลดไฟล์รูปภาพจากผู้ใช้ไปยัง S3
 
 4. analyze_skin.py --ส่งไปยัง--> Rekognition Model
-> * หลังอัพขึ้น S3 จะมีการตั้งค่าให้ trigger Lambda functionเมื่อมีไฟล์อัพขึ้นโฟลเดอร์ ซึ่งอยู่ใน analyze_skin.py และตัว analyze_skin.py จะอ่านภาพจาก /uploads/ แล้วส่งไปยัง Rekognition Model เพื่อวิเคราะห์สภาพผิวหน้า
+> * หลังอัปขึ้น S3 จะมีการตั้งค่าให้ trigger Lambda functionเมื่อมีไฟล์อัพขึ้นโฟลเดอร์ ซึ่งอยู่ใน analyze_skin.py และตัว analyze_skin.py จะอ่านภาพจาก /uploads/ แล้วส่งไปยัง Rekognition Model เพื่อวิเคราะห์สภาพผิวหน้า
 
 5. Rekognition Model --ส่งไปยัง--> S3 bucket/results/
 > * หลังวิเคราะห์จะเก็บผลลัพธ์ในรูปแบบ JSON ไว้ใน S3 ที่โฟลเดอร์ /results/
 
 6. Product Catalog Mapping
 > * จากนั้นจะมีการแนะนำสินค้า โดยจะเป็นส่วนของ Product Catalog Mapping ที่จะแนะนำสินค้าให้ตรงกับสภาพผิว
+
+เหตุผลในการออกแบบเช่นนี้
+> * มีการใช้ Presigned URL สำหรับการอัปโหลดไฟล์ ซึ่งควรช่วยลดภาระงานและค่าใช้จ่ายของ Lambda/API Gateway
+> * สามารถทำงานที่ไม่ต้องรอคอยและแยกส่วนชัดเจน เช่น หาก analyze_skin.py หรือ Rekognition มีปัญหา ระบบอัปโหลดไฟล์ก็จะยังทำงานได้ปกติ
+> * ผลลัพธ์ที่เป็น JSON ใน S3 เป็นผลลัพธ์ที่ services อื่น ๆ สามารถเข้ามาใช้ต่อยอดได้ง่าย เช่น การนำไปเทรนโมเดล หรือ การนำไปสร้าง reports ในอนาคต เป็นต้น
 
 ### รูปแบบที่ 3 : Product Catalog  
 โครงสร้าง Workflow
