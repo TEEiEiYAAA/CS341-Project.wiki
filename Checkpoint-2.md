@@ -83,11 +83,11 @@
 > - แปลงหน่วยของราคาให้เป็นบาท (฿)
 > - แปลงชื่อหมวดหมู่สินค้าให้สอดคล้องกัน เช่น Moisturizer, moisture, moisturizing → moisturizer
 4. Export & Upload to S3
-> Output file: product_cleaned.csv
-> Destination: Amazon S3 (product-clean-csv)
+> - Output file: product_cleaned.csv
+> - Destination: Amazon S3 (product-clean-csv)
 5. เขียน lambda function สำหรับดึงข้อมูล product มาแสดงผล
 > * ตามเงื่อนไขคือ ถ้าผลลัพธ์จาก rekognition ออกมาเป็นผิวมัน จะต้องแสดงผลลัพธ์ product สำหรับผิวมันออกมา
-. * โดยเราจะยังไมได้เชื่อมกับผลลัพธ์ที่ได้จาก rekognition จริงๆ ตอนนี้จะเป็นเพียงจากจำลองข้อมูลในรูปแบบ json ซึ่งจะเป็นรูปแบบทีได้มาจากผลลัพธ์ของ rekognition
+> * โดยเราจะยังไมได้เชื่อมกับผลลัพธ์ที่ได้จาก rekognition จริงๆ ตอนนี้จะเป็นเพียงจากจำลองข้อมูลในรูปแบบ json ซึ่งจะเป็นรูปแบบทีได้มาจากผลลัพธ์ของ rekognition
 
 
 ***
