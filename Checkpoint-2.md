@@ -126,9 +126,17 @@ Lambda validate-dataset
 
 
 ### 2. Online Ingestion Data
+> * ในฝั่ง Frontend มีการตรวจสอบ MIME Type โดยอยู่ใน script.js ที่บรรทัด
 
+... if (file.type.startsWith('image/')) ...
 
+> * ในฝั่ง Backend จะมีการตรวจสอบนามสกุลไฟล์ (File Extension) เทียบกับลิสต์ที่อนุญาตไว้ (ในโค้ด lambda_presigner.py)
 
+> * ลิสต์นามสกุลไฟล์ที่อนุญาต
+ALLOWED_EXT = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png"}
+> * โค้ดที่ใช้ตรวจสอบ
+extension = file_name.rsplit('.', 1)[-1].lower()
+if extension not in ALLOWED_EXTENSIONS:
 
 ### 3. Product Catalog
 > * ได้ไฟล์ data format csv ที่พร้อมใช้งาน นำเข้า aws และใช้ในขั้นตอนต่อไป
