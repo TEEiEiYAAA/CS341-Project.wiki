@@ -127,8 +127,7 @@ Lambda validate-dataset
 
 ### 2. Online Ingestion Data
 > * ในฝั่ง Frontend มีการตรวจสอบ MIME Type โดยอยู่ใน script.js ที่บรรทัด
-
-... if (file.type.startsWith('image/')) ...
+> * ... if (file.type.startsWith('image/')) ...
 
 > * ในฝั่ง Backend จะมีการตรวจสอบนามสกุลไฟล์ (File Extension) เทียบกับลิสต์ที่อนุญาตไว้ (ในโค้ด lambda_presigner.py)
 
