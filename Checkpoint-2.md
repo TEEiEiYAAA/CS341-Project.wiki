@@ -184,4 +184,5 @@ if extension not in ALLOWED_EXTENSIONS:
 
 **Insight**
 
+<img width="1224" height="642" alt="image" src="https://github.com/user-attachments/assets/d4984acc-cfc8-4f9c-b23c-d9c7cd9c67c9" />
 
