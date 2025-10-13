@@ -4,6 +4,8 @@
 
 ### อธิบายการออกแบบ และสร้าง workflow ของส่วน Transformation
 
+หลังจากดำเนินการ Ingestion เสร็จใน Checkpoint #1 ทีมได้เข้าสู่ขั้นตอน Transformation เพื่อแปลง Offline Dataset จาก Roboflow ให้อยู่ในรูปแบบที่พร้อมใช้งานกับ Amazon Rekognition Custom Labels โดยมุ่งเน้นให้ pipeline มีความอัตโนมัติ ตรวจสอบได้ และสามารถนำกลับมาใช้ซ้ำได้ในอนาคต
+
 ### รูปแบบที่ 1 : Offline Dataset
 โครงสร้าง Workflow
 
