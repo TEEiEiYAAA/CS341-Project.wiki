@@ -158,7 +158,7 @@ if extension not in ALLOWED_EXTENSIONS:
 > * แนวทางแก้: เปลี่ยนชื่อคีย์เป็น "bounding-box" และ "bounding-box-metadata" ให้ตรงกับสเปก AWS และใส่ class-map พร้อม metadata ครบทุกช่อง
 
 🔸 ปัญหา 3: Rekognition ไม่สามารถอ่านไฟล์จาก S3 ได้
-> * อาการ: รูปขึ้น “แดง” ใน Console
+> * อาการ: รูปขึ้น “กรอบสีแดง” ใน Console
 > * แนวทางแก้: เปิดสิทธิ์ ACL (Access Control List) ให้ Rekognition สามารถอ่าน path /preprocessed/images/* และ /manifest/* ได้อย่างถูกต้อง
 
 🔸 ปัญหา 4: Bounding box มากเกินไปในบางภาพ
