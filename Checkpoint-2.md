@@ -166,8 +166,8 @@ if extension not in ALLOWED_EXTENSIONS:
 > * แนวทางแก้: เพิ่มขั้นตอน filter ใน Lambda เพื่อจำกัดจำนวน bounding box ต่อภาพ (≤ 50 กล่อง) และตัดกล่องที่เล็กกว่าเกณฑ์ออก
 
 🔸 ปัญหา 5: Class imbalance
-> * อาการ: บางคลาสมีภาพน้อยมาก เช่น Whiteheads, Dry-Skin
-> * แนวทางแก้: วางแผนเพิ่มข้อมูลผ่าน oversampling และ augmentation ในรอบถัดไป
+> * อาการ: บางคลาสมีภาพน้อยมาก เช่น Whiteheads, Dry-Skin เนื่องจากตอนแรกได้เพียง 51 รูป เพราะ Lambda preprocess-images แมตช์ไฟล์ไม่ครบ (ชื่อไม่ตรง)
+> * แนวทางแก้: ปรับโค้ดให้แมตช์ครบทุกภาพ
 
 🔸 ปัญหา 6: Preprocess partial (1000 cap)
 > * อาการ: รูปบางส่วนไม่ถูกแปลง เพราะ Lambda preprocess-images มีลิมิตในการประมวลผลครั้งละ 1000 ภาพ
