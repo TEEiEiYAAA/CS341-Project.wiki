@@ -5,25 +5,50 @@
 ### อธิบายการออกแบบและสร้าง Workflow ของส่วน Analysis
 <img width="850" height="500" alt="CS341 CHECKPOINT 2" src="https://github.com/user-attachments/assets/71d9c571-c641-4393-b33c-a87b3d9c54e7" />
 
-### 1. การอัปโหลดภาพเข้าสู่ระบบ (User Upload)
+### 1. การเตรียมข้อมูลสำหรับการวิเคราะห์ (Data Preparation & Model Training)
+โครงสร้าง Workflow
+
+1. Lambda coco_to_rek_manifest (เวอร์ชันปรับปรุง)
+> * ดึงข้อมูล COCO จาก S3 /raw/annotations/coco.json
+> * ทำการสุ่มภาพแบบสมดุล (ENABLE_BALANCE=true, PER_CLASS_CAP=90, MIN_CLASS_IMAGES=40)
+> * จำกัดจำนวนกล่องต่อภาพ (MAX_BOX_PER_IMAGE=50) และขนาดขั้นต่ำของกล่อง (MIN_BOX_PX=6)
+> * สร้าง train.manifest, val.manifest และ labels.json สำหรับ Amazon Rekognition
+
+2. Lambda validate_dataset
+> * ตรวจสอบความสมบูรณ์ของข้อมูล: จำนวนภาพ, กล่อง, path, และการแมตช์ระหว่าง raw–preprocessed–manifest
+> * บันทึกผลตรวจสอบเป็น validation_report.json เพื่อใช้ยืนยันก่อนเทรนจริง
+
+3.Amazon Rekognition Custom Labels (Model Training)
+> * ใช้ train.manifest และ val.manifest ที่ได้จากขั้นตอนก่อนหน้า
+> * ฝึกโมเดล DermaVision-Model เวอร์ชันล่าสุด
+> * ประเมินผลด้วย F1, Precision, Recall รายคลาส
+> * บันทึกค่า Threshold ต่อคลาสสำหรับใช้ในขั้นตอนวิเคราะห์จริง (Assumed Threshold)
+
+เหตุผลที่ออกแบบการแปลงข้อมูลและการจัดเก็บเช่นนั้น
+> * เพื่อให้การวิเคราะห์ภาพในขั้นถัดไปอ้างอิงโมเดลที่มี ความสมดุลของข้อมูลระหว่างคลาส (Balanced Dataset) ลด Bias ต่อคลาสใหญ่ เช่น Acne หรือ Dark-Spots
+> * ใช้ manifest/validation_report.json เป็น หลักฐานการตรวจสอบคุณภาพข้อมูล (Data Provenance) ทำให้มั่นใจว่า dataset ที่ใช้เทรนไม่มีภาพหาย กล่องซ้ำ หรือแมตช์ผิด
+> * แยกขั้นตอนเตรียมข้อมูลออกจากการใช้งานจริง (Separation of Concerns) เพื่อให้สามารถอัปเดตโมเดลหรือ re-train ได้โดยไม่กระทบส่วนระบบวิเคราะห์ภาพจริง
+> * ผลลัพธ์ทั้งหมดถูกเก็บใน S3 (datasets/skin-2025-09/manifest/) เพื่อรองรับการตรวจสอบย้อนหลัง และเชื่อมต่ออัตโนมัติกับ Amazon Rekognition
+
+### 2. การอัปโหลดภาพเข้าสู่ระบบ (User Upload)
 โครงสร้าง Workflow
 
 เหตุผลที่ออกแบบการแปลงข้อมูลและการจัดเก็บเช่นนั้น
 
 
-### 2. การวิเคราะห์ภาพด้วยโมเดล (Model Analysis)
+### 3. การวิเคราะห์ภาพด้วยโมเดล (Model Analysis)
 โครงสร้าง Workflow
 
 เหตุผลที่ออกแบบการแปลงข้อมูลและการจัดเก็บเช่นนั้น
 
 
-### 3. การจับคู่ผลวิเคราะห์กับผลิตภัณฑ์ (Product Mapping)
+### 4. การจับคู่ผลวิเคราะห์กับผลิตภัณฑ์ (Product Mapping)
 โครงสร้าง Workflow
 
 เหตุผลที่ออกแบบการแปลงข้อมูลและการจัดเก็บเช่นนั้น
 
 
-### 4. การส่งผลลัพธ์กลับไปยังผู้ใช้ (Frontend Result Display)
+### 5. การส่งผลลัพธ์กลับไปยังผู้ใช้ (Frontend Result Display)
 โครงสร้าง Workflow
 
 เหตุผลที่ออกแบบการแปลงข้อมูลและการจัดเก็บเช่นนั้น
