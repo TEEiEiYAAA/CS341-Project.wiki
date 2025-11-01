@@ -1,8 +1,7 @@
 # DermaVision
 
 - อธิบายการออกแบบและสร้าง Workflow ของส่วน Analysis
-<img width="1920" height="1080" alt="CS341 CHECKPOINT 2" src="https://github.com/user-attachments/assets/14286791-78ff-45a7-9985-168d5f5fe409" />
-
+<img width="850" height="500" alt="CS341 CHECKPOINT 2" src="https://github.com/user-attachments/assets/71d9c571-c641-4393-b33c-a87b3d9c54e7" />
 
 
 - เหตุผลที่ออกแบบการแปลงข้อมูลและการจัดเก็บเช่นนั้น
