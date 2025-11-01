@@ -73,12 +73,23 @@
 
 > โดยใช้เวลาเทรนรวม 2.88 ชั่วโมง ซึ่งลดลงจากเดิม (~3 ชั่วโมง) หลังการปรับสมดุลข้อมูล
 
-3. ประสิทธิภาพรายคลาส (Per-Class Evaluation)
 > <img width="850" height="500" alt="image" src="https://github.com/user-attachments/assets/bb119066-a1ac-44be-bff7-0be112a7810b" />
 
 > โมเดลสามารถตรวจจับกลุ่มปัญหาผิวหลัก (Acne, Oily-Skin, Dark-Spots) ได้แม่นยำเพียงพอสำหรับใช้งานจริงระดับ Prototype ขณะที่คลาสย่อยยังมีโอกาสปรับปรุงด้วยการเพิ่มภาพและกล่อง annotation เพิ่มเติมในรอบถัดไป
 
-4. การตอบโจทย์ Value ของระบบ DermaVision
+
+3. ผลการวิเคราะห์ภาพหลังเข้าสู่โมเดล (Image Analysis Result)
+* 
+* 
+* 
+
+4. ผลการนำผลวิเคราะห์ไปจับคู่ผลิตภัณฑ์ (Product Mapping Result)
+* 
+* 
+* 
+
+
+5. การตอบโจทย์ Value ของระบบ DermaVision
 
 <table border="1" cellpadding="8" cellspacing="1" width="100%">
   <thead>
