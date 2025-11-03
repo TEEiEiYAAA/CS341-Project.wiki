@@ -201,7 +201,18 @@ lambda_presigner.py --ส่งไปที่--> S3 bucket/uploads/
 
 🔸 ปัญหา 7: 
 > * อาการ: 
-> * แนวทางแก้: 
+> * แนวทางแก้: แก้โดยเข้าไปเพิ่ม "acl": "public-read" ใน lambda_presigner.py และ ปรับ Bucket Policy ใน S3 ดังนี้
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::dermadataa/*"
+    }
+  ]
+}
 
 ***
 
