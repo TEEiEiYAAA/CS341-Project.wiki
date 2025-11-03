@@ -84,10 +84,12 @@
 * 
 
 4. ผลการนำผลวิเคราะห์ไปจับคู่ผลิตภัณฑ์ (Product Mapping Result)
-* Export & Upload to S3
+* เรามีไฟล์ product ที่ Export & Upload to S3 รอ Mapping เรียบร้อยแล้ว
 > - Output file: product_cleaned.csv
 > - Destination: Amazon S3 (product-clean-csv)
-
+* เขียน lambda function สำหรับดึงข้อมูล product มาแสดงผล
+> * ตามเงื่อนไขคือ ถ้าผลลัพธ์จาก rekognition ออกมาเป็นผิวมัน จะต้องแสดงผลลัพธ์ product สำหรับผิวมันออกมา
+> * โดยเราจะยังไมได้เชื่อมกับผลลัพธ์ที่ได้จาก rekognition จริงๆ ตอนนี้จะเป็นเพียงจากจำลองข้อมูลในรูปแบบ json ซึ่งจะเป็นรูปแบบทีได้มาจากผลลัพธ์ของ rekognition
 
 5. การตอบโจทย์ Value ของระบบ DermaVision
 
