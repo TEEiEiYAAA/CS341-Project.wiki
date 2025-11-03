@@ -71,7 +71,8 @@ lambda_presigner.py --ส่งไปที่--> S3 bucket/uploads/
 
 ### 4. การจับคู่ผลวิเคราะห์กับผลิตภัณฑ์ (Product Mapping)
 โครงสร้าง Workflow
-
+> * ขั้นตอนที่ 1: รับผลวิเคราะห์ดิบ (Raw Analysis Input) Lambda Function จะได้รับข้อมูล JSON ดิบจาก Rekognition
+> * ขั้นตอนที่ 2: การแปลงข้อมูล (Transformation & Standardization)
 เหตุผลที่ออกแบบการแปลงข้อมูลและการจัดเก็บเช่นนั้น
 
 
