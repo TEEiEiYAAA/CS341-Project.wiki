@@ -188,7 +188,7 @@
 
 🔸 ปัญหา 6: การเชื่อมโยง Cross-Account ระหว่าง S3 (Account A) และ Lambda / Rekognition (Account B)
 > * อาการ:เมื่อตั้งให้ S3 อยู่ใน Account A แต่ Lambda และ โมเดล Rekognition อยู่ใน Account B ไม่สามารถ trigger ข้าม account ได้โดยตรง เนื่องจาก IAM ไม่มีสิทธิ์ lambda:InvokeFunction ข้าม account
-> * แนวทางแก้: ใช้ API Gateway (server-to-server) เป็นตัวกลาง โดย forward_to_analyzer ใน Account A จะรับ S3 Event จาก bucket แล้ว POST ภาพไปยัง Endpoint ของ analyze_skin_http ใน Account B ซึ่งเชื่อมกับ Rekognition Model โดยตรง ช่วยลดข้อจำกัด IAM และ ไม่ต้องเปิด CORS หรือ Public Access เพิ่ม
+> * แนวทางแก้: ใช้ forward_to_analyzer (Account A) เป็นตัวกลาง โดยสร้าง Presigned URL จากภาพที่อัปโหลดใน S3 แล้ว POST ไปยัง analyze_skin (Account B) ผ่าน API Gateway เพื่อเรียกใช้งาน Rekognition Model ได้อย่างปลอดภัยโดยไม่ต้องเปิด CORS หรือ Public Access เพิ่ม
 
 ***
 
