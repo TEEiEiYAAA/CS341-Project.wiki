@@ -60,14 +60,14 @@
 
 ## ผลการ evaluate ว่าการวิเคราะห์ข้อมูลทำได้อย่างถูกต้อง และมีประสิทธิภาพในการตอบโจทย์ value มากน้อยเพียงใด อย่างเป็นระบบและมีหลักฐานรับรอง
 
-1. ความถูกต้องของข้อมูลที่ใช้วิเคราะห์ (Data Validation)
+#### 1. ความถูกต้องของข้อมูลที่ใช้วิเคราะห์ (Data Validation)
 > ก่อนนำข้อมูลไปเทรน ได้มีการตรวจสอบคุณภาพของ dataset โดย Lambda validate_dataset ซึ่งสร้างรายงาน validation_report.json เพื่อยืนยันความถูกต้องของข้อมูลในทุกขั้นตอน ผลการตรวจสอบพบว่า:
 > * จำนวนภาพใน raw, preprocessed, และ manifest ตรงกันทั้งหมด (1130 ภาพ)
 > * ไม่มีข้อมูลสูญหายหรือซ้ำซ้อน (missing_in_raw, duplicates = [])
 > * ข้อมูล annotation ครบถ้วน 14,439 กล่อง ครอบคลุมทั้งหมด 11 คลาส
 > * สรุปผลการสร้าง manifest: train=801, val=88, balanced=true
 
-2. ประสิทธิภาพของโมเดลในการวิเคราะห์ภาพ (Model Performance)
+#### 2. ประสิทธิภาพของโมเดลในการวิเคราะห์ภาพ (Model Performance)
 > โมเดล DermaVision-Model (Balanced Dataset) ที่ได้รับการฝึกด้วยข้อมูลข้างต้น แสดงผลการประเมินดังนี้:
 > <img width="850" height="500" alt="image" src="https://github.com/user-attachments/assets/cf8b67dd-4fd2-4012-aba2-0ccfd1d653de" />
 
@@ -78,16 +78,14 @@
 > โมเดลสามารถตรวจจับกลุ่มปัญหาผิวหลัก (Acne, Oily-Skin, Dark-Spots) ได้แม่นยำเพียงพอสำหรับใช้งานจริงระดับ Prototype ขณะที่คลาสย่อยยังมีโอกาสปรับปรุงด้วยการเพิ่มภาพและกล่อง annotation เพิ่มเติมในรอบถัดไป
 
 
-3. ผลการวิเคราะห์ภาพหลังเข้าสู่โมเดล (Image Analysis Result)
+#### 3. ผลการวิเคราะห์ภาพหลังเข้าสู่โมเดล (Image Analysis Result)
 <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/6d932a2d-4192-4591-8f17-ab924d0e3586" />
 <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/ab22d15c-6393-4fa5-bded-a5940b30abbc" />
 
+> จากการทดสอบการทำงานของระบบวิเคราะห์สภาพผิวด้วยโมเดล AI พบว่าการประมวลผลภาพสามารถดำเนินการได้อย่างถูกต้องและสอดคล้องกับลักษณะจริงของภาพที่ป้อนเข้า ระบบสามารถจำแนกปัญหาผิวหลักได้ครบถ้วน ได้แก่ Acne (สิว), Enlarged Pores (รูขุมขนกว้าง) และ Wrinkles (ริ้วรอย) ซึ่งตรงกับลักษณะที่ปรากฏบนภาพตัวอย่างอย่างชัดเจน
+การวิเคราะห์มีความถูกต้องและสมเหตุสมผลในเชิงคุณภาพ โดยสามารถระบุจุดบกพร่องของผิวได้ตรงตามบริเวณที่มีปัญหา และให้ผลลัพธ์อยู่ในรูปแบบ JSON ที่อ่านและนำไปใช้ต่อได้สะดวก
 
-* 
-* 
-* 
-
-4. ผลการนำผลวิเคราะห์ไปจับคู่ผลิตภัณฑ์ (Product Mapping Result)
+#### 4. ผลการนำผลวิเคราะห์ไปจับคู่ผลิตภัณฑ์ (Product Mapping Result)
 * เรามีไฟล์ product ที่ Export & Upload to S3 รอ Mapping เรียบร้อยแล้ว
 > - Output file: product_cleaned.csv
 > - Destination: Amazon S3 (product-clean-csv)
@@ -95,7 +93,7 @@
 > * ตามเงื่อนไขคือ ถ้าผลลัพธ์จาก rekognition ออกมาเป็นผิวมัน จะต้องแสดงผลลัพธ์ product สำหรับผิวมันออกมา
 > * โดยเราจะยังไมได้เชื่อมกับผลลัพธ์ที่ได้จาก rekognition จริงๆ ตอนนี้จะเป็นเพียงจากจำลองข้อมูลในรูปแบบ json ซึ่งจะเป็นรูปแบบทีได้มาจากผลลัพธ์ของ rekognition
 
-5. การตอบโจทย์ Value ของระบบ DermaVision
+#### 5. การตอบโจทย์ Value ของระบบ DermaVision
 
 <table border="1" cellpadding="8" cellspacing="1" width="100%">
   <thead>
