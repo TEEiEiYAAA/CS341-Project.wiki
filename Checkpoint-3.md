@@ -84,9 +84,9 @@
 * 
 
 4. ผลการนำผลวิเคราะห์ไปจับคู่ผลิตภัณฑ์ (Product Mapping Result)
-* 
-* 
-* 
+* Export & Upload to S3
+> - Output file: product_cleaned.csv
+> - Destination: Amazon S3 (product-clean-csv)
 
 
 5. การตอบโจทย์ Value ของระบบ DermaVision
