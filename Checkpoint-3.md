@@ -79,8 +79,8 @@
 
 
 #### 3. ผลการวิเคราะห์ภาพหลังเข้าสู่โมเดล (Image Analysis Result)
-<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/6d932a2d-4192-4591-8f17-ab924d0e3586" />
-<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/ab22d15c-6393-4fa5-bded-a5940b30abbc" />
+> <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/6d932a2d-4192-4591-8f17-ab924d0e3586" />
+> <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/ab22d15c-6393-4fa5-bded-a5940b30abbc" />
 
 > จากการทดสอบการทำงานของระบบวิเคราะห์สภาพผิวด้วยโมเดล AI พบว่าการประมวลผลภาพสามารถดำเนินการได้อย่างถูกต้องและสอดคล้องกับลักษณะจริงของภาพที่ป้อนเข้า ระบบสามารถจำแนกปัญหาผิวหลักได้ครบถ้วน ได้แก่ Acne (สิว), Enlarged Pores (รูขุมขนกว้าง) และ Wrinkles (ริ้วรอย) ซึ่งตรงกับลักษณะที่ปรากฏบนภาพตัวอย่างอย่างชัดเจน
 การวิเคราะห์มีความถูกต้องและสมเหตุสมผลในเชิงคุณภาพ โดยสามารถระบุจุดบกพร่องของผิวได้ตรงตามบริเวณที่มีปัญหา และให้ผลลัพธ์อยู่ในรูปแบบ JSON ที่อ่านและนำไปใช้ต่อได้สะดวก
