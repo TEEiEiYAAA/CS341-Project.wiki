@@ -18,7 +18,7 @@
 > * ตรวจสอบความสมบูรณ์ของข้อมูล: จำนวนภาพ, กล่อง, path, และการแมตช์ระหว่าง raw–preprocessed–manifest
 > * บันทึกผลตรวจสอบเป็น validation_report.json เพื่อใช้ยืนยันก่อนเทรนจริง
 
-3.Amazon Rekognition Custom Labels (Model Training)
+3. Amazon Rekognition Custom Labels (Model Training)
 > * ใช้ train.manifest และ val.manifest ที่ได้จากขั้นตอนก่อนหน้า
 > * ฝึกโมเดล DermaVision-Model เวอร์ชันล่าสุด
 > * ประเมินผลด้วย F1, Precision, Recall รายคลาส
