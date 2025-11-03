@@ -72,9 +72,9 @@ lambda_presigner.py --ส่งไปที่--> S3 bucket/uploads/
 ### 4. การจับคู่ผลวิเคราะห์กับผลิตภัณฑ์ (Product Mapping)
 โครงสร้าง Workflow
 > * ขั้นตอนที่ 1: รับผลวิเคราะห์ดิบ (Raw Analysis Input) Lambda Function จะได้รับข้อมูล JSON ดิบจาก Rekognition
-> * ขั้นตอนที่ 2: การแปลงข้อมูล (Transformation & Standardization) เราต้องเขียน Logic ใน Lambda เพื่อ "แปลง" (Transform) ข้อมูลนี้ให้เป็น "Tag มาตรฐาน" (Standardized Tags) ที่ฐานข้อมูลผลิตภัณฑ์ของเราเข้าใจ
+> * ขั้นตอนที่ 2: การแปลงข้อมูล (Transformation & Standardization) เราต้องเขียน Logic ใน Lambda เพื่อแปลงข้อมูลนี้ให้เป็น Tag มาตรฐาน ที่ฐานข้อมูลผลิตภัณฑ์ของเราเข้าใจ
 > * ขั้นตอนที่ 3: การค้นหาในฐานข้อมูลผลิตภัณฑ์ (Product Database Query)
-> * ขั้นตอนที่ 4: รวบรวมและส่งผลลัพธ์ (Collate & Respond)
+> * ขั้นตอนที่ 4: รวบรวมและส่งผลลัพธ์ (Collate & Respond) ฐานข้อมูลจะส่งรายการสินค้าที่ตรงเงื่อนไขกลับมา ส่งกลับไปให้ Frontend (หน้าเว็บ) เพื่อแสดงผลต่อไป
 เหตุผลที่ออกแบบการแปลงข้อมูลและการจัดเก็บเช่นนั้น
 
 
