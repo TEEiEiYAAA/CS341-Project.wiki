@@ -186,8 +186,9 @@
 > * อาการ: Training ใช้เวลารอบละ ~3 ชม. และเครดิตสูง (~$12)
 > * แนวทางแก้: ลดจำนวนภาพจาก 1130 → <1000 และใช้ balanced sampling → ลดเวลาฝึกเหลือ ~2.8 ชม. โดยไม่กระทบคุณภาพ
 
-🔸 ปัญหา 6: การเรียกใช้ Rekognition จาก Lambda ข้าม Account (A → B)
-> * อาการ: แยก Account A และ B ให้สื่อสารกันผ่าน HTTP API Gateway แทน โดย Lambda forward_to_analyzer ใน Account A จะรับ S3 Event จาก bucket แล้ว POST ภาพไปยัง API Endpoint ของ analyze_skin_http ใน Account B (ผ่าน URL ที่สร้างจาก API Gateway) ทำให้ระบบเชื่อมโยงข้าม Account ได้โดยไม่ต้องเปิด CORS หรือ Public Access
+🔸 ปัญหา 6: การเชื่อมโยง Cross-Account ระหว่าง S3 (Account A) และ Lambda / Rekognition (Account B)
+> * อาการ:เมื่อตั้งให้ S3 อยู่ใน Account A แต่ Lambda และ โมเดล Rekognition อยู่ใน Account B ไม่สามารถ trigger ข้าม account ได้โดยตรง เนื่องจาก IAM ไม่มีสิทธิ์ lambda:InvokeFunction ข้าม account
+> * แนวทางแก้: ใช้ API Gateway (server-to-server) เป็นตัวกลาง โดย forward_to_analyzer ใน Account A จะรับ S3 Event จาก bucket แล้ว POST ภาพไปยัง Endpoint ของ analyze_skin_http ใน Account B ซึ่งเชื่อมกับ Rekognition Model โดยตรง ช่วยลดข้อจำกัด IAM และ ไม่ต้องเปิด CORS หรือ Public Access เพิ่ม
 
 ***
 
