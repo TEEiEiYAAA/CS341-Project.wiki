@@ -210,7 +210,7 @@ lambda_presigner.py --ส่งไปที่--> S3 bucket/uploads/
 > * แนวทางแก้: ใช้ forward_to_analyzer (Account A) เป็นตัวกลาง โดยสร้าง Presigned URL จากภาพที่อัปโหลดใน S3 แล้ว POST ไปยัง analyze_skin (Account B) ผ่าน API Gateway เพื่อเรียกใช้งาน Rekognition Model ได้อย่างปลอดภัยโดยไม่ต้องเปิด CORS หรือ Public Access เพิ่ม
 
 🔸 ปัญหา 7: 
-> * อาการ: 
+> * อาการ: เวลาที่อัพโหลดภาพเข้า S3 ไฟล์ภาพนั้นจะถูกตั้ง ACL ให้เป็น private ทำให้ไม่สามารถเข้าถึงไฟล์ได้
 > * แนวทางแก้: แก้โดยเข้าไปเพิ่ม "acl": "public-read" ใน lambda_presigner.py และ ปรับ Bucket Policy ใน S3 ดังนี้
 <img width="561" height="278" alt="image" src="https://github.com/user-attachments/assets/d70f7731-3243-498c-b59b-bad30a2c4038" />
 
