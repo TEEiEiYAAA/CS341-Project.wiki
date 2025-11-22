@@ -40,11 +40,30 @@
 > ...
 > ...
 > 
-
 > * สอดคล้องกับการควบคุมคุณภาพ (Governance)
 > * ลดปัญหาข้อมูลผิดรูปแบบ (schema drift)
 > * รองรับการ versioning dataset 
 
+## 🟨 3. Transformation – การแปลงข้อมูลและประมวลผล
+### 3.1 Offline Transformation Workflow
+> 1. offline-curator – Extract ZIP และตรวจเช็คโครงสร้าง
+> 2. preprocess_images – ทำ resize / normalize
+> 3. coco_to_rek_manifest – แปลง COCO → Rekognition manifest
+> 4. validate_dataset – ตรวจสอบคุณภาพ dataset
+> 
+> เหตุผลที่ออกแบบแบบนี้
+> * ต้องให้ dataset มีโครงสร้างสมบูรณ์ก่อน train → ลด noise และ bias
+> * Manifest เป็น requirement ของ Amazon Rekognition Custom Labels
+> 
+### 3.2 Real-Time Transformation Workflow (User Phase)
+> 1. 
+> 2. 
+> 3. 
+> 4. 
+> 
+> เหตุผลที่ออกแบบแบบนี้
+> * ...
+> * ...
 
 
 ***
