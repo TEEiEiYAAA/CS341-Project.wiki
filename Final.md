@@ -1,6 +1,7 @@
 # DermaVision
 
 ## Overall Pipeline Lifecycle: อธิบายการออกแบบแลพสร้างทั้งระบบ (พร้อมไดอะแกรม) และเหตุผลที่ออกแบบและดำเนินการเช่นนั้น อภิปรายเกี่ยวกับ Goverance ของข้อมูลภายในระบบด้วย
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/de314c00-c785-40ef-807f-7efe4633c5ca" />
 
 
 ***
