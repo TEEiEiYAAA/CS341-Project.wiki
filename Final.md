@@ -25,6 +25,26 @@
 > * ....
 > * ...
 > * 
+## 🟧 2. Storage – การจัดเก็บแบบแบ่งโซน (Multi-Zone Storage Architecture)
+🔹 Raw Zone
+> * Offline dataset ZIP
+> * User-uploaded images (original)
+> 
+> เก็บข้อมูลต้นฉบับ ตรวจสอบย้อนหลังได้
+> 
+🔹 Processed Zone
+> * รูปที่ผ่าน preprocess (resize/normalize)
+> * Manifest สำหรับเทรนโมเดล
+> 
+🔹 Curated/Serving Zone
+> ...
+> ...
+> 
+
+> * สอดคล้องกับการควบคุมคุณภาพ (Governance)
+> * ลดปัญหาข้อมูลผิดรูปแบบ (schema drift)
+> * รองรับการ versioning dataset 
+
 
 
 ***
