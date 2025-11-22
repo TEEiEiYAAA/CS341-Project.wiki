@@ -12,17 +12,11 @@
 > * และเพิ่มส่วนที่จะเช็คว่า ถ้าถูกประเภท ให้ทำงานต่อ แต่ถ้าผิดประเภท ให้แจ้งเตือนและลบค่าทิ้ง
 
 if (allowedTypes.includes(file.type)) {
-
     ...
-
 } else {
-
     ...
-
     resetFileInput();
-
     wrongTypeModal.classList.remove('hidden'); // เด้ง Popup "Wrong File Type!"
-
 }
 > * การทำงานควรอัปโหลดขึ้น git หรือ backup โดยระบุ versions ให้ชัดเจนเสมอ หากระบบขัดข้องจะสามารถกู้คืนได้ง่ายขึ้น
 
