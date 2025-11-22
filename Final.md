@@ -1,7 +1,30 @@
 # DermaVision
 
 ## Overall Pipeline Lifecycle: อธิบายการออกแบบแลพสร้างทั้งระบบ (พร้อมไดอะแกรม) และเหตุผลที่ออกแบบและดำเนินการเช่นนั้น อภิปรายเกี่ยวกับ Goverance ของข้อมูลภายในระบบด้วย
-
+## 🟩 1. Ingestion – การนำข้อมูลเข้าสู่ระบบ
+### 1.1 Roboflow Dataset Ingestion (Offline Training Dataset)
+> นักพัฒนาส่ง ZIP dataset จาก Local → API Gateway → Lambda → S3 (offline-raw)
+> 
+> เหตุผลที่ออกแบบแบบนี้
+> * ใช้ Presigned URL เพื่ออัปโหลดไฟล์ใหญ่ได้ปลอดภัย
+> * แยก offline dataset ออกจากรูปผู้ใช้จริง เพื่อความถูกต้องทาง Governance
+> * ลดปัญหาความไม่สอดคล้องของข้อมูล (schema drift)
+> 
+### 1.2 Kaggle Product Dataset Ingestion (CSV)
+> ...
+> 
+> เหตุผลที่ออกแบบแบบนี้
+> * ...
+> * ...
+> * ...
+> 
+### 1.3 User Image Ingestion (Real-Time)
+> ...
+> 
+> เหตุผลที่ออกแบบแบบนี้
+> * ....
+> * ...
+> * 
 
 
 ***
