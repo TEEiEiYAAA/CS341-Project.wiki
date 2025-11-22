@@ -64,7 +64,28 @@
 > เหตุผลที่ออกแบบแบบนี้
 > * ...
 > * ...
+> 
+## 🟪 4. Serving – ส่งผลลัพธ์ให้ผู้ใช้
+> 
+> 
+> เหตุผลที่ออกแบบแบบนี้
+> * ...
+> * ...
 
+## 🟥 5. Governance – การกำกับดูแลข้อมูล (Data Governance)
+### 5.1 Data Lineage (ตรวจสอบเส้นทางของข้อมูลได้)
+> 
+### 5.2 Data Quality Checking
+> 
+### 5.3 Access Control (IAM)
+> 
+### 5.4 Logging & Monitoring
+> 
+### 5.5 Model Governance
+> * เก็บเวอร์ชันของโมเดล (modelVersion) ทุกครั้งที่มีการ retrain
+> * ถ้าโมเดลใหม่ accuracy ลดลง → rollback ได้ทันที
+> * Manifest ช่วยระบุว่า train dataset ทำมาจากไฟล์ใด
+> 
 
 ***
 
