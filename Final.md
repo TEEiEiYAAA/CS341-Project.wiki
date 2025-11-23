@@ -32,13 +32,13 @@
 🔹 Raw Zone
 > * Offline dataset ZIP
 > * User-uploaded images (original)
-> 
-> เก็บข้อมูลต้นฉบับ ตรวจสอบย้อนหลังได้
+> * ไฟล์ CSV ดิบจาก Kaggle (product-csv) ที่ยังไม่ได้ผ่านการ clean
 > 
 🔹 Processed Zone
 > * รูปที่ผ่าน preprocess (resize/normalize)
 > * Manifest สำหรับเทรนโมเดล
-> 
+> * ไฟล์ product_cleaned.csv (หลังจากทำ Data Cleaning + Normalization)
+>
 🔹 Curated/Serving Zone
 > ...
 > ...
