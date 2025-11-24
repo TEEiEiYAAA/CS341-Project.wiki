@@ -1,7 +1,7 @@
 # DermaVision
 
 ## Overall Pipeline Lifecycle: อธิบายการออกแบบแลพสร้างทั้งระบบ (พร้อมไดอะแกรม) และเหตุผลที่ออกแบบและดำเนินการเช่นนั้น อภิปรายเกี่ยวกับ Goverance ของข้อมูลภายในระบบด้วย
-> <img width="1000" height="1000" alt="Workflow_Dermavison (2)" src="https://github.com/user-attachments/assets/41a78b02-0cb6-4bde-b7c0-2b1e81312d30" />
+> <img width="1100" height="1000" alt="Workflow_Dermavison (2)" src="https://github.com/user-attachments/assets/41a78b02-0cb6-4bde-b7c0-2b1e81312d30" />
 
 ## 🟩 1. Ingestion – การนำข้อมูลเข้าสู่ระบบ
 ### 1.1 Roboflow Dataset Ingestion (Offline Training Dataset)
