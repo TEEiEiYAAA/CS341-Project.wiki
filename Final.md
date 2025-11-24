@@ -93,6 +93,7 @@
 > 3. การจับคู่สินค้าแบบอัจฉริยะ Product Mapping (Logic & Retrieval)
 > * Lambda ทำหน้าที่เป็น "ตัวกลาง" ในการรับผลลัพธ์ Labels (ปัญหาผิว เช่น Acne, Wrinkles) จาก Amazon Rekognition
 > * จากนั้น Lambda จะนำ Labels ที่ได้ ไปค้นหา (Query/Scan) สินค้าที่เหมาะสมใน DynamoDB (Product Catalog)
+> * ใช้ Logic การจับคู่ Tags (เช่น ถ้าเจอ `Acne` ให้ดึงสินค้าที่มี Tag `Oily-Skin` หรือ `Treatment`) และทำการสุ่มเลือกสินค้า (Random Selection) เพื่อให้คำแนะนำมีความหลากหลายและไม่ซ้ำซาก
 >
 > 4. รองรับการใช้งานแบบ Real-Time
 > * ทุกขั้นตอนถูกออกแบบให้ทำงานแบบ On-demand
