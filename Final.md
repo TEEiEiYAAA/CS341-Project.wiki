@@ -112,18 +112,38 @@
 > * แยกส่วนอัปโหลดและส่วนประมวลผลออกจากกัน ทำให้ระบบมีความเสถียรสูง หากส่วนไหนพังจะไม่ดึงระบบอื่นล่มไปด้วย
 
 ## 🟥 5. Governance – การกำกับดูแลข้อมูล (Data Governance)
-### 5.1 Data Lineage (ตรวจสอบเส้นทางของข้อมูลได้)
+### 5.1. Access Control & Security
+> * ใช้ IAM จำกัดสิทธิ์ Lambda ให้เข้าถึงเฉพาะ bucket และ DynamoDB ที่จำเป็น
+> * Web UI อัปโหลดภาพผ่าน Presigned URL เท่านั้น (ไม่มี direct access ไป S3)
+> * Presigned URL มีเวลาหมดอายุสั้น ป้องกัน misuse
 > 
-### 5.2 Data Quality Checking
+### 5.2 Multi-Zone Data Storage
+> แยกข้อมูลเป็น 3 โซน:
+> * Raw Zone – เก็บข้อมูลต้นฉบับ (User uploads, ZIP dataset)
+> * Processed Zone – ภาพที่ผ่าน preprocessing + manifest
+> * Curated/Serving Zone – ผลลัพธ์วิเคราะห์ผิว + cleaned product dataset
 > 
-### 5.3 Access Control (IAM)
+> ลดข้อมูลปนกัน และรองรับ audit/rollback
 > 
-### 5.4 Logging & Monitoring
+### 5.3 Data Lineage & Traceability
+> * เก็บข้อมูลเส้นทางของภาพตั้งแต่ upload → preprocess → inference → serving
+> * บันทึก metadata เช่น imageId, timestamps, modelVersion, processingTimeMs
+> * สามารถตรวจสอบกลับได้ว่า ผลลัพธ์ใด มาจาก ข้อมูลต้นทางใด และผ่านขั้นตอนอะไรบ้าง
+> 
+### 5.4 Data Quality Governance
+> * Offline dataset ผ่านขั้นตอนตรวจโครงสร้างด้วย validate_dataset
+> * Product CSV แยกเก็บ raw และ cleaned กันคนละ folder
+> * รูปผู้ใช้ preprocess ให้ตรงกับรูปที่ใช้ train เพื่อป้องกันผลลัพธ์ผิดเพี้ยน
 > 
 ### 5.5 Model Governance
 > * เก็บเวอร์ชันของโมเดล (modelVersion) ทุกครั้งที่มีการ retrain
-> * ถ้าโมเดลใหม่ accuracy ลดลง → rollback ได้ทันที
 > * Manifest ช่วยระบุว่า train dataset ทำมาจากไฟล์ใด
+> * เก็บไฟล์ manifest ของการ train แต่ละครั้ง
+> 
+### 5.6 Logging & Monitoring
+> * CloudWatch Logs บันทึก event สำคัญทั้งหมด เช่น inference latency, error logs
+> * ใช้ logs ในการตรวจสอบ pipeline, debug ปัญหา และปรับ performance
+> * เห็นชัดว่าปัญหาเกิดที่ Lambda ตัวไหน / ขั้นตอนไหน
 > 
 
 ***
