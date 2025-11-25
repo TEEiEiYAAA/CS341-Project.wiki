@@ -59,14 +59,14 @@
 > * Manifest เป็น requirement ของ Amazon Rekognition Custom Labels
 > 
 ### 3.2 Real-Time Transformation Workflow (User Phase)
-> 1. 
-> 2. 
-> 3. 
-> 4. 
+> 1. S3 Trigger → Lambda analyze_skin
+> 2. โหลดรูปผิวหน้าจาก raw zone
+> 3. ส่งรูปไปยัง Rekognition Custom Labels
+> 4. คืนผลลัพธ์ JSON (skinType + confidence + issue)
 > 
 > เหตุผลที่ออกแบบแบบนี้
-> * ...
-> * ...
+> * Real-time inference สำคัญต่อประสบการณ์ผู้ใช้
+> * Lambda & Rekognition ลดภาระการจัดการ server/gpu
 > 
 ### 3.3 Product Catalog Transformation Workflow
 > 1. โหลด Dataset จาก S3 แล้วนำมาตรวจสอบโครงสร้างเบื้องต้นก่อนใช้งาน
