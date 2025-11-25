@@ -40,10 +40,11 @@
 > * ไฟล์ product_cleaned.csv (หลังจากทำ Data Cleaning + Normalization)
 >
 🔹 Curated/Serving Zone
-> ...
-> ...
+> * skin result
+> * product suggestion
 > 
-> * สอดคล้องกับการควบคุมคุณภาพ (Governance)
+> เหตุผลที่ออกแบบแบบนี้
+> * ทำให้ระบบจัดระเบียบและดูแลข้อมูลได้ง่ายขึ้น
 > * ลดปัญหาข้อมูลผิดรูปแบบ (schema drift)
 > * รองรับการ versioning dataset 
 
